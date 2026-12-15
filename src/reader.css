@@ -1,12 +1,12 @@
 .read .handle,
 .pdf .handle {
   gap: 8px;
-  border-bottom: 0.5px solid var(--edge);
+  background: var(--paper);
 }
 .read .body,
 .pdf .body {
   position: relative;
-  background: light-dark(#e2e4e8, #16161a);
+  background: var(--paper);
 }
 .reading {
   display: flex;
@@ -28,13 +28,26 @@
   user-select: text;
 }
 .scroll {
-  padding: 14px 14px 0;
   overflow-anchor: none;
 }
-.paper {
-  box-shadow: 0 1px 6px #19191918;
-  min-height: 100%;
-  padding-bottom: max(43vh, 180px);
+@media screen {
+  .scroll {
+    padding: clamp(8px, 1.25cqw, 14px);
+    background: light-dark(#fafafb, #202126);
+    border-radius: 13px 0 0;
+  }
+  .paper {
+    min-height: calc(100% * var(--shrink));
+    border-radius: 12px;
+    background: light-dark(rgb(255 255 255 / 88%), rgb(43 44 49 / 82%));
+    backdrop-filter: blur(12px) saturate(1.08);
+  }
+}
+@media screen and (prefers-reduced-transparency: reduce) {
+  .paper {
+    background: var(--paper);
+    backdrop-filter: none;
+  }
 }
 .paper mark {
   color: #222;
@@ -46,17 +59,19 @@
 .outline {
   position: relative;
   flex: none;
-  width: clamp(146px, 21cqw, 242px);
-  max-width: 43%;
-  background: var(--side);
-  border-right: 0.5px solid var(--edge);
-  padding: 12px 8px;
+  width: clamp(116px, 15cqw, 180px);
+  max-width: 35%;
+  margin: 0 0 8px 8px;
+  background: light-dark(#f8f8f9, #ffffff08);
+  border-radius: 13px;
+  padding: 11px 6px;
 }
 .outline.floating {
   position: absolute;
   inset: 0 auto 0 0;
   max-width: 81%;
-  width: 224px !important;
+  width: 202px !important;
+  margin: 0;
   background: var(--paper);
   z-index: 6;
   box-shadow: 4px 0 23px #0002;
@@ -72,7 +87,8 @@
   overflow: auto;
 }
 .tree > b {
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 550;
   color: var(--muted);
   display: block;
   padding: 3px 8px 10px;
@@ -84,9 +100,10 @@
   align-items: center;
 }
 .tree button {
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.5;
   text-align: left;
-  padding: 7px 8px;
+  padding: 5px 7px;
   justify-content: start;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -98,12 +115,13 @@
   padding-inline: 2px;
 }
 .tree .current {
-  background: var(--blue);
-  color: #fff;
+  color: var(--link);
+  background: light-dark(#007aff13, #3588ff26);
+  font-weight: 550;
 }
 .split {
   position: absolute;
-  right: -4px;
+  right: -5px;
   top: 0;
   width: 8px;
   height: 100%;
@@ -138,12 +156,14 @@
 }
 .pdfScroll {
   color-scheme: light;
-  padding-block: 10px;
+  padding-block: 12px;
   --page-margin: 0 auto 10px;
 }
 .pdfScroll .pdfViewer .page {
   box-sizing: content-box;
-  box-shadow: 0 1px 5px #0002;
+  box-shadow:
+    0 2px 14px #00000012,
+    0 0 0 0.5px #0001;
   margin: 0 auto 10px;
 }
 .warning {
@@ -171,9 +191,6 @@
   .pdf .handle .zoom,
   .handle .findBtn {
     display: none;
-  }
-  .scroll {
-    padding: 6px 6px 0;
   }
 }
 @container win (max-width:475px) {

@@ -27,6 +27,7 @@ export type Win = {
   index: number
   selected?: string
   list?: boolean
+  placesOpen?: boolean
   query?: string
   global?: boolean
   jump?: string
@@ -40,7 +41,10 @@ export type Menu = {
   actions: [string, () => void, boolean?][]
   origin: HTMLElement | null
 }
+export type IconPosition = { x: number; y: number }
+export type IconLayout = Record<string, Record<string, IconPosition>>
 type State = {
+  icons: IconLayout
   progress: Record<string, Point>
   recent: string[]
   favorites: string[]
@@ -57,6 +61,7 @@ type State = {
   selected?: string
 }
 export const useDesk = create<State>(() => ({
+  icons: {},
   progress: {},
   recent: [],
   marks: [],
@@ -116,7 +121,13 @@ export function clamp(r: Rect) {
   const a = area(),
     w = Math.min(a.w, Math.max(325, r.w)),
     h = Math.min(a.h, Math.max(200, r.h))
-  return { x: Math.max(0, Math.min(a.w - w, r.x)), y: Math.max(0, Math.min(a.h - h, r.y)), w, h }
+  // Leave a usable strip of the title bar, even when the body extends past an edge.
+  return {
+    x: Math.max(180 - w, Math.min(a.w - 180, r.x)),
+    y: Math.max(0, Math.min(a.h - 52, r.y)),
+    w,
+    h,
+  }
 }
 function position(d: Doc, i: number) {
   const { w, h } = area(),
@@ -124,7 +135,9 @@ function position(d: Doc, i: number) {
   if (d.kind === 'dir') {
     return clamp({
       x: w * [0.253, 0.12, 0.224, 0.06, 0.27][n],
-      y: n ? h * [0, 0.16, 0.05, 0.22, 0.12][n] : Math.max(h * 0.275, Math.min(158, w * 0.11265) + 12),
+      y: n
+        ? h * [0, 0.16, 0.05, 0.22, 0.12][n]
+        : Math.min(h * 0.29, Math.max(h * 0.275, Math.min(158, w * 0.11265) + 12)),
       w: w * (n ? 0.61 : 0.6566),
       h: h * 0.71,
     })
@@ -181,12 +194,46 @@ export function go(path: string, force = false, jump = '', record = true) {
   if (record) history.pushState(null, '', doc.url + (jump ? '#' + jump : ''))
   return dest.key
 }
-export function follow() {
+export function navigate(w: Win, path: string, step?: number, record = true) {
+  const trail = step === undefined ? [...w.trail.slice(0, w.index + 1), path] : w.trail
+  const index = step ?? trail.length - 1
+  patch(w.key, {
+    path,
+    trail,
+    index,
+    section: undefined,
+    selected: undefined,
+    query: undefined,
+    global: false,
+    placesOpen: false,
+  })
+  if (record) {
+    // Browser back/forward must revisit this Finder, even if another shows the same path.
+    history.replaceState({ finder: w.key, index: w.index }, '', docAt(w.path).url)
+    history.pushState({ finder: w.key, index }, '', docAt(path).url)
+  }
+}
+export function back(w: Win) {
+  if (w.section) navigate(w, w.path, w.index)
+  else if (w.index) navigate(w, w.trail[w.index - 1], w.index - 1)
+}
+export function follow(event?: PopStateEvent) {
   const doc = matchUrl(location.pathname, get().docs)
   if (!doc) {
     notify('地址已失效，已返回资料库')
     go('', false, '', false)
     return
+  }
+  const entry = event?.state
+  if (doc.kind === 'dir' && entry?.finder) {
+    const w = win(entry.finder)
+    if (w && docAt(w.path).kind === 'dir') {
+      raise(w.key, false)
+      // Opening a different folder after Back can overwrite this index in Finder's history.
+      const step = w.trail[entry.index] === doc.path ? entry.index : undefined
+      navigate(w, doc.path, step, false)
+      return
+    }
   }
   let hash = ''
   try {

@@ -39,7 +39,7 @@ for (const f of [
   'search.json',
   '404.html',
   'fonts/latinmodern-math.otf',
-  'fonts/Noto-Serif-SC-LICENSE.txt',
+  'fonts/Noto-Sans-SC-LICENSE.txt',
   'pdfjs/pdf.worker.min.mjs',
   'library.svg',
   'lake.jpg',

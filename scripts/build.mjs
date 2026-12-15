@@ -214,8 +214,8 @@ async function main() {
     fs.cpSync('node_modules/pdfjs-dist/' + dir, 'dist/pdfjs/' + dir, { recursive: true })
   fs.copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs', 'dist/pdfjs/pdf.worker.min.mjs')
   fs.copyFileSync(
-    'node_modules/@fontsource/noto-serif-sc/LICENSE',
-    'dist/fonts/Noto-Serif-SC-LICENSE.txt',
+    'node_modules/@fontsource/noto-sans-sc/LICENSE',
+    'dist/fonts/Noto-Sans-SC-LICENSE.txt',
   )
   console.log('MyLib', base, manifest.length, '个入口')
 }

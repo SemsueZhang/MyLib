@@ -7,6 +7,7 @@ import {
   set,
   win,
   go,
+  back,
   raise,
   front,
   closeWin,
@@ -25,6 +26,8 @@ import {
 } from './store'
 import { Reader, ReaderTools } from './Reader'
 import { Item, Finder, FinderTools } from './Finder'
+import { trackDrag } from './drag'
+import { useFolderSurface, resetIcons } from './folders'
 import { Widgets } from './Weather'
 import './desktop.css'
 import './paper.css'
@@ -78,47 +81,48 @@ function Pop() {
   )
 }
 function drag(e: React.PointerEvent, k: number, side = '') {
-  if (
-    e.button !== 0 ||
-    mobile() ||
-    win(k).max ||
-    (e.target as HTMLElement).closest('button,input,select,a')
+  if (e.button !== 0 || mobile() || (e.target as HTMLElement).closest('input,select,a')) return
+  const { rect, max } = win(k)
+  const header = e.currentTarget.getBoundingClientRect()
+  const r = max
+    ? { ...rect, x: e.clientX - ((e.clientX - header.left) / header.width) * rect.w, y: 0 }
+    : rect
+  trackDrag(
+    e,
+    (dx, dy) => {
+      const a = area(),
+        v = { ...r }
+      if (!side) {
+        v.x += dx
+        v.y += dy
+      }
+      if (side.includes('e')) v.w = Math.min(r.w + dx, a.w)
+      if (side.includes('s')) v.h = Math.min(r.h + dy, a.h)
+      if (side.includes('w')) {
+        v.w = Math.max(325, Math.min(a.w, r.w - dx))
+        v.x = r.x + r.w - v.w
+      }
+      if (side.includes('n')) {
+        v.y = Math.max(0, Math.min(r.y + r.h - 200, r.y + dy))
+        v.h = r.h + r.y - v.y
+      }
+      patch(k, { rect: clamp(v), max: false })
+    },
+    (cancelled) => {
+      if (cancelled) patch(k, { rect, max })
+    },
   )
-    return
-  const r = win(k).rect,
-    x = e.clientX,
-    y = e.clientY
-  const target = e.currentTarget as HTMLElement
-  target.setPointerCapture(e.pointerId)
-  target.onpointermove = (p) => {
-    const dx = p.clientX - x,
-      dy = p.clientY - y,
-      a = area()
-    let v = { ...r }
-    if (!side) {
-      v.x += dx
-      v.y += dy
-    }
-    if (side.includes('e')) v.w = Math.min(r.w + dx, a.w - r.x)
-    if (side.includes('s')) v.h = Math.min(r.h + dy, a.h - r.y)
-    if (side.includes('w')) {
-      v.x = Math.max(0, Math.min(r.x + r.w - 325, r.x + dx))
-      v.w = r.w + r.x - v.x
-    }
-    if (side.includes('n')) {
-      v.y = Math.max(0, Math.min(r.y + r.h - 200, r.y + dy))
-      v.h = r.h + r.y - v.y
-    }
-    patch(k, { rect: clamp(v) })
-  }
-  target.onlostpointercapture = () => {
-    target.onpointermove = null
-  }
 }
 function Frame({ w, active, z }: { w: Win; active: boolean; z: number }) {
   const k = w.key,
     d = docAt(w.path),
     r = w.max ? { x: 0, y: 0, ...area() } : w.rect
+  const canGoBack = () => mobile() && d.kind === 'dir' && (w.index > 0 || !!w.section)
+  function closeOrBack() {
+    if (canGoBack()) back(w)
+    else if (mobile() && get().wins.filter((a) => !a.min).length === 1 && w.path) go(d.parent)
+    else closeWin(k)
+  }
   return (
     <section
       className={'window ' + d.kind + (active ? ' active' : '') + (w.max ? ' max' : '')}
@@ -137,20 +141,12 @@ function Frame({ w, active, z }: { w: Win; active: boolean; z: number }) {
         }}
       >
         <div className="lights">
-          {['关闭', '最小化', w.max ? '还原' : '最大化'].map((s, i) => (
+          {[canGoBack() ? '后退' : '关闭', '最小化', w.max ? '还原' : '最大化'].map((s, i) => (
             <button
               key={i}
               title={s}
               aria-label={s}
-              onClick={() =>
-                i === 0
-                  ? mobile() && get().wins.filter((a) => !a.min).length === 1 && w.path
-                    ? go(d.parent)
-                    : closeWin(k)
-                  : i === 1
-                    ? minimize(k)
-                    : maximize(k)
-              }
+              onClick={() => (i === 0 ? closeOrBack() : i === 1 ? minimize(k) : maximize(k))}
             >
               <span>{['×', '−', '+'][i]}</span>
             </button>
@@ -185,6 +181,7 @@ const newFolder = () => go('', true)
 export function Desktop() {
   const s = useDesk(),
     [time, tick] = useState(new Date())
+  const desktopRef = useFolderSurface<HTMLElement>('desktop')
   const current = front()
   useEffect(() => {
     document.title = current?.path ? docAt(current.path).title + ' · MyLib' : 'MyLib'
@@ -199,7 +196,9 @@ export function Desktop() {
       if (e.key === 'Escape') {
         const focus = get().menu?.origin
         focus?.focus()
-        if (!focus && front()?.query !== undefined) patch(front()!.key, { query: undefined })
+        const w = front()
+        if (!focus && w?.placesOpen) patch(w.key, { placesOpen: false })
+        else if (!focus && w?.query !== undefined) patch(w.key, { query: undefined })
         set({ menu: undefined, weather: false })
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -260,6 +259,7 @@ export function Desktop() {
               ['跟随系统', () => set({ theme: 'system' })],
               ['浅色', () => set({ theme: 'light' })],
               ['深色', () => set({ theme: 'dark' })],
+              ['整理桌面图标', () => resetIcons('desktop')],
               ['切换壁纸', () => set({ wall: !s.wall })],
               ['显示或恢复桌面', show],
             ])
@@ -282,9 +282,9 @@ export function Desktop() {
       </div>
       <main>
         <Widgets time={time} />
-        <nav>
+        <nav ref={desktopRef}>
           {s.desktop.filter(docAt).map((p) => (
-            <Item key={p} d={docAt(p)} />
+            <Item key={p} d={docAt(p)} scope="desktop" />
           ))}
         </nav>
         <div hidden={s.hidden} className="windows">

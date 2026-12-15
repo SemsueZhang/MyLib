@@ -119,6 +119,7 @@
   align-content: start;
 }
 .grid {
+  position:relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, clamp(60px, 11.72cqw, 112px));
   justify-content: start;
@@ -293,16 +294,11 @@ nav .label {
   padding: 5px 8px;
   color: var(--ink);
 }
+.dir .handle .placesToggle,
+.dir .scrim {
+  display: none;
+}
 @container win (max-width: 530px) {
-  .places {
-    display: none;
-  }
-  .dir .handle .lights {
-    width: auto;
-  }
-  .dir .finderBody {
-    margin-left: 0;
-  }
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(77px, 1fr));
   }

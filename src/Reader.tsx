@@ -208,7 +208,7 @@ export function Reader({ w }: { w: Win }) {
       initial = el.parentElement!.offsetWidth
     el.setPointerCapture(e.pointerId)
     el.onpointermove = (ev) =>
-      point(k, { sideWidth: Math.max(130, Math.min(350, initial + ev.clientX - x)) })
+      point(k, { sideWidth: Math.max(96, Math.min(300, initial + ev.clientX - x)) })
     el.onlostpointercapture = () => (el.onpointermove = null)
   }
   let skip = Infinity
@@ -230,7 +230,7 @@ export function Reader({ w }: { w: Win }) {
               return (
                 <div
                   key={i}
-                  style={{ paddingLeft: Math.min((s.depth - 2) * 12, 45) }}
+                  style={{ paddingLeft: Math.min((s.depth - 2) * 9, 36) }}
                   className={current ? 'current' : ''}
                 >
                   {sections[i + 1]?.depth > s.depth && (

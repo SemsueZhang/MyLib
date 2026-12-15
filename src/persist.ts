@@ -4,14 +4,16 @@ import { get, set, useDesk, notify, clamp, mobile, Win, Point, docAt } from './s
 const key = 'mylib-v1:' + base
 type Snapshot = ReturnType<typeof snapshot>
 function snapshot() {
-  const { wins, theme, wall, marks, recent, favorites, progress } = get()
+  const { wins, theme, wall, marks, recent, favorites, progress, icons } = get()
   return {
+    articleSize: 14.4,
     theme,
     wall,
     marks,
     recent,
     favorites,
     progress,
+    icons,
     wins: wins.map(({ key, path, rect, min, max, trail, index, list, point, section }) => ({
       key,
       path,
@@ -75,6 +77,13 @@ export async function restore() {
   if (s) {
     const docs = get().docs
     const exists = (id: string) => docs.some((d) => d.id === id)
+    function restorePoint(id: string, value: Point) {
+      const p = validPoint(value)
+      // Old 90% on 16px is the new default. Never scale it down twice.
+      if (!s?.articleSize && p.zoom === 0.9 && docs.some((d) => d.id === id && d.kind === 'read'))
+        return { ...p, zoom: 1 }
+      return p
+    }
     const wins: Win[] = []
     const ids = new Set<number>()
     for (const v of Array.isArray(s.wins) ? s.wins : []) {
@@ -89,7 +98,7 @@ export async function restore() {
           continue
         const trail = v.trail.filter((path) => docAt(path))
         const index = trail[v.index] === d.path ? v.index : trail.indexOf(d.path)
-        const p = validPoint(v.point)
+        const p = restorePoint(d.id, v.point)
         if (d.pages && p.page) p.page = Math.min(d.pages, Math.max(1, p.page))
         wins.push({
           key: v.key,
@@ -111,6 +120,7 @@ export async function restore() {
     }
     const validIds = (a: string[]) => (Array.isArray(a) ? a.filter(exists) : [])
     set({
+      icons: s.icons && typeof s.icons === 'object' ? s.icons : {},
       wins,
       theme: ['light', 'dark', 'system'].includes(s.theme) ? s.theme : 'system',
       wall: !!s.wall,
@@ -122,12 +132,13 @@ export async function restore() {
       progress: Object.fromEntries(
         Object.entries(s.progress || {})
           .filter(([id]) => exists(id))
-          .map(([id, p]) => [id, validPoint(p)]),
+          .map(([id, p]) => [id, restorePoint(id, p)]),
       ),
     })
   }
   useDesk.subscribe((now, old) => {
     if (
+      now.icons === old.icons &&
       now.wins === old.wins &&
       now.theme === old.theme &&
       now.wall === old.wall &&

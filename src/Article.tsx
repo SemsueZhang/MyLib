@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { get, win, point, docAt, go, jumpTo, notify, menu } from './store'
 import { matchUrl } from './model'
@@ -35,7 +35,8 @@ export function Article({ w, query, report }: ReadProps) {
     point(k, {
       anchor: id,
       offset: el.scrollTop,
-      block: near ? Array.from(paper.current!.children).indexOf(near) : 0,
+      // Keep saved positions compatible with the former header at index zero.
+      block: near ? Array.from(paper.current!.children).indexOf(near) + 1 : 0,
       within: near ? top - near.getBoundingClientRect().top : 0,
     })
   }
@@ -74,14 +75,6 @@ export function Article({ w, query, report }: ReadProps) {
       const html = await response.text()
       if (abort.signal.aborted) return
       box.innerHTML = html
-      const head = document.createElement('div')
-      head.className = 'running'
-      for (const value of [d.parent.split('/').join('　/　'), d.title]) {
-        const span = document.createElement('span')
-        span.textContent = value
-        head.append(span)
-      }
-      box.prepend(head)
       const wrap = () =>
         box.querySelectorAll<HTMLElement>('.inlineMath').forEach((el) => {
           el.style.overflowX = el.scrollWidth > el.clientWidth + 1 ? 'auto' : 'visible'
@@ -99,6 +92,10 @@ export function Article({ w, query, report }: ReadProps) {
         if (p.fold) el.open = p.fold.includes(i)
         el.ontoggle = () => point(k, { fold: details.flatMap((a, j) => (a.open ? [j] : [])) })
       })
+      // WebKit can resolve fonts.ready before the first MathML layout requests its font.
+      wrap()
+      if (box.querySelector('math'))
+        await document.fonts.load('18px "Latin Modern Math"').catch(() => {})
       await document.fonts.ready
       if (!abort.signal.aborted) done(true)
     }
@@ -111,7 +108,7 @@ export function Article({ w, query, report }: ReadProps) {
     if (!ready) return
     if (w.jump) scrollTo(w.jump)
     else if (p.offset) {
-      const block = p.block !== undefined ? paper.current!.children[p.block] : null
+      const block = p.block ? paper.current!.children[p.block - 1] : null
       const el = scroll.current!
       if (block)
         el.scrollTop +=
@@ -122,13 +119,13 @@ export function Article({ w, query, report }: ReadProps) {
   }, [ready, w.stamp])
   useLayoutEffect(() => {
     if (!ready || !scroll.current || !paper.current) return
-    const block = p.block !== undefined ? paper.current.children[p.block] : null
+    const block = p.block ? paper.current.children[p.block - 1] : null
     if (block) {
       const el = scroll.current
       el.scrollTop +=
         block.getBoundingClientRect().top - el.getBoundingClientRect().top + (p.within || 0)
     }
-  }, [p.zoom, p.sideWidth, w.rect.w, w.max])
+  }, [p.zoom, p.side, p.sideWidth, w.rect.w, w.max])
   useEffect(() => {
     if (!ready) return
     const box = paper.current!,
@@ -146,7 +143,7 @@ export function Article({ w, query, report }: ReadProps) {
     const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT),
       nodes: Text[] = []
     while (walker.nextNode())
-      if (!walker.currentNode.parentElement?.closest('math,button,output,.running'))
+      if (!walker.currentNode.parentElement?.closest('math,button,output'))
         nodes.push(walker.currentNode as Text)
     for (const node of nodes) {
       const lower = node.data.toLowerCase(),
@@ -205,7 +202,7 @@ export function Article({ w, query, report }: ReadProps) {
       <article
         ref={paper}
         className="paper"
-        style={{ fontSize: 18 * (p.zoom || 1) }}
+        style={{ '--paper-zoom': p.zoom || 1 } as CSSProperties}
         onClick={(e) => click(e)}
         onContextMenu={(e) => click(e, true)}
         onInput={(e) => {

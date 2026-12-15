@@ -97,6 +97,26 @@
   .dir .handle .pill {
     display: none;
   }
+  .dir .handle .placesToggle,
+  .dir .scrim {
+    display: flex;
+  }
+  .dir .body {
+    position: relative;
+  }
+  .places.open {
+    display: block;
+    inset: 0 auto 0 0;
+    z-index: 6;
+    width: min(78vw, 280px);
+    background: var(--paper);
+    padding: 8px;
+  }
+  .places button {
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 15px;
+  }
   .dir .finderBody {
     margin: 0;
   }
@@ -156,14 +176,13 @@
     font-size: 15px;
   }
   .scroll {
-    padding: 0;
+    padding: 6px;
   }
   .paper {
-    width: 100%;
-    padding: 20px 17px 48vh;
+    padding: calc(16px * var(--shrink)) calc(12px * var(--shrink)) calc(48vh * var(--shrink));
   }
-  .paper .running {
-    font-size: 11px;
+  .paper h1 {
+    font-size: 1.5em;
   }
   .paper .display {
     font-size: 0.95em;

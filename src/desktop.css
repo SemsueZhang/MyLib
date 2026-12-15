@@ -245,13 +245,16 @@ main {
 }
 nav {
   position: absolute;
-  right: 0.6%;
-  top: 0;
+  inset: 0;
+  padding-right: 0.6vw;
   display: grid;
-  max-height: 100%;
+  justify-content: end;
+  align-content: start;
+  pointer-events: none;
   overflow: auto;
 }
 nav button {
+  pointer-events: auto;
   height: clamp(67px, 7.69vw, 96px);
   width: clamp(68px, 8.4vw, 112px);
   flex-direction: column;
@@ -262,6 +265,24 @@ nav button {
   text-shadow:
     0 1px 4px #000a,
     0 2px 7px #0009;
+}
+@media (min-width: 691px) {
+  [data-folder] {
+    touch-action: none;
+    cursor: grab;
+  }
+  [data-moving] {
+    cursor: grabbing;
+  }
+  [data-folder][data-moving] {
+    position: relative;
+    z-index: 3;
+    opacity: 0.88;
+    filter: drop-shadow(0 6px 5px #0003);
+  }
+  nav:has([data-moving]) {
+    z-index: 4;
+  }
 }
 .folder {
   position: relative;

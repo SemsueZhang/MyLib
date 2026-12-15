@@ -1,55 +1,69 @@
-@import '@fontsource/noto-serif-sc/400.css';
-@import '@fontsource/noto-serif-sc/700.css';
+@import '@fontsource/noto-sans-sc/400.css';
+@import '@fontsource/noto-sans-sc/500.css';
+
 @font-face {
   font-family: 'Latin Modern Math';
   src: url(/fonts/latinmodern-math.otf);
   font-display: swap;
 }
+
 .paper {
+  --article-size: 14.4px;
+  --body-font:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --shrink: min(1, var(--paper-zoom, 1));
+  --gutter: calc(clamp(22px, 5cqw, 60px) * var(--shrink));
   box-sizing: border-box;
-  width: min(100%, 740px);
-  min-height: 100%;
-  margin: auto;
-  padding: 2.3em clamp(16px, 6%, 54px) 30vh;
-  font:
-    400 18px/1.93 'Noto Serif SC',
-    'Songti SC',
-    serif;
-  background: var(--paper, #fff);
-  color: var(--ink, #1c2028);
+  width: min(100% * var(--shrink), 43em + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: calc(clamp(18px, 3.2cqw, 40px) * var(--shrink)) var(--gutter) calc(max(36vh, 140px) * var(--shrink));
+  font: 400 calc(var(--article-size) * var(--paper-zoom, 1))/1.72 var(--body-font);
+  color: light-dark(#212121, #ececed);
   overflow-wrap: anywhere;
   user-select: text;
   line-break: strict;
   text-align: left;
 }
-.paper .running {
-  font: 12px/2 system-ui;
-  color: var(--muted, #616976);
-  border-bottom: 1px solid #85858555;
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 6px;
+
+.paper :is(strong, b, summary, th) {
+  font-weight: 500;
+}
+.paper :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 400;
 }
 .paper h1 {
-  font-size: 1.53em;
-  text-align: center;
-  margin: 0.65em 0 1em;
-  line-height: 1.5;
+  color: light-dark(#484848, #ececed);
+  font-size: 1.75em;
+  line-height: 1.35;
+  margin: 0 0 0.85em;
+  letter-spacing: -0.02em;
 }
 .paper :is(h2, h3, h4, h5, h6) {
-  font-size: 1.12em;
-  margin: 1.65em 0 0.55em;
-  line-height: 1.6;
+  font-size: 1.3125em;
+  margin: 1.55em 0 0.6em;
+  line-height: 1.45;
 }
-.paper h3,
-.paper h4 {
-  font-size: 1.03em;
+.paper h1 + h2 {
+  margin-top: 1em;
 }
-.paper p {
-  margin: 0.7em 0;
+.paper h3 {
+  font-size: 1.15em;
+}
+.paper :is(h4, h5, h6) {
+  font-size: 1em;
+}
+.paper :is(p, ul, ol, blockquote, table, pre) {
+  margin: 0.85em 0;
+}
+.paper :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.paper li + li {
+  margin-top: 0.35em;
 }
 .paper a {
-  color: var(--link, #1461b5);
+  color: var(--link);
+  text-decoration-thickness: 0.06em;
   text-underline-offset: 0.2em;
 }
 .paper math,
@@ -57,10 +71,11 @@
   font-family: 'Latin Modern Math', math;
 }
 .paper math {
-  font-size: 1.1em;
+  font-size: 1.125em;
 }
 .paper math mtext {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--body-font);
+  font-size: 0.93em;
 }
 .inlineMath {
   display: inline-block;
@@ -70,51 +85,78 @@
 }
 .display {
   overflow: auto;
-  padding: 0.55em 0.2em;
-  margin: 0.8em 0;
+  padding: 0.45em 0.15em;
+  margin: 0.9em 0;
 }
 .display math {
   min-width: max-content;
+  font-size: 1.2em;
 }
 .paper .env {
-  margin: 1.3em 0;
+  margin: 1.1em 0;
+}
+.paper :is(h2, h3) + .env {
+  margin-top: 0.7em;
 }
 .paper section.env > strong:first-child + p {
-  display: inline;
-  margin-left: 0.7em;
+  margin-top: 0.35em;
 }
 .paper .equation {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+.paper .equation::before {
+  content: '';
+  width: 2.6em;
+  flex-shrink: 1;
+}
+@container win (max-width:540px) {
+  .paper .equation::before {
+    display: none;
+  }
+}
 .equation strong {
   order: 2;
-  font-weight: 400;
+  font:
+    1em 'Latin Modern Math',
+    math;
+  color: var(--muted);
 }
 .equation .display {
   flex: 1;
+  min-width: 0;
   margin: 0;
 }
 .paper summary {
-  font-weight: 700;
   cursor: pointer;
+  width: fit-content;
+  font-size: 0.95em;
 }
-.paper details {
-  border-left: 2px solid #969eaa63;
-  padding-left: 1em;
-  margin: 1.2em 0;
+.paper summary::marker {
+  color: var(--muted);
+  font-size: 0.82em;
+}
+.paper :is(details, blockquote) {
+  border-left: 2px solid var(--edge);
+  padding-left: 0.9em;
+  margin: 1.1em 0;
+}
+.paper details > :last-child {
+  margin-bottom: 0;
+}
+.paper summary + p {
+  margin-top: 0.4em;
 }
 .paper table {
   border-collapse: collapse;
   display: block;
   overflow: auto;
-  margin: 1em 0;
 }
 .paper th,
 .paper td {
-  border: 1px solid #9996;
-  padding: 0.2em 1em;
+  border: 1px solid var(--edge);
+  padding: 0.35em 1em;
 }
 .paper img {
   max-width: 100%;
@@ -123,11 +165,11 @@
 .paper pre,
 .binomial {
   overflow: auto;
-  border-radius: 10px;
-  padding: 1em;
-  background: #8792a71a;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 0.85em 1em;
   font:
-    0.86em/1.7 ui-monospace,
+    0.875em/1.65 ui-monospace,
     monospace;
 }
 .code {
@@ -153,6 +195,9 @@
 }
 .pseudo {
   counter-reset: line;
+}
+.binomial label {
+  font-family: var(--body-font);
 }
 .binomial input {
   vertical-align: middle;

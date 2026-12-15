@@ -33,6 +33,7 @@ try {
       const popup = (label) => page.getByRole('menuitem', { name: label, exact: true })
       await active.waitFor()
       assert(Math.abs((await active.boundingBox()).width - 651) < 2)
+      assert(await active.locator('.places').isVisible())
       await by(page, '文件').click()
       await popup('新建访达窗口').click()
       assert.equal(await page.locator('.window').count(), 2)
@@ -49,27 +50,33 @@ try {
       await page.locator('.mini').click()
       await by(active, '关闭').click()
       assert.equal(await page.locator('.window').count(), 1)
-      const move = async (sel, dx, dy) => {
-        const box = await active.locator(sel).boundingBox()
+      const move = async (sel, dx, dy, cancel = false) => {
+        const box = await (typeof sel === 'string' ? active.locator(sel) : sel).boundingBox()
         const x = box.x + box.width / 2,
           y = box.y + box.height / 2
         await page.mouse.move(x, y)
         await page.mouse.down()
         await page.mouse.move(x + dx, y + dy, { steps: 5 })
+        if (cancel) await page.keyboard.press('Escape')
         await page.mouse.up()
       }
       await move('.se', -60, -40)
       assert((await active.boundingBox()).width < 610)
       await move('.handle', -450, 0)
-      assert.equal((await active.boundingBox()).x, 0)
-      assert((await active.boundingBox()).width < 610)
+      const left = await active.boundingBox()
+      assert(left.x < 0 && left.x + left.width >= 179 && left.width < 610)
+      await move('.handle', 450, 235)
+      assert((await active.boundingBox()).y > 350)
+      await move('.handle', 0, -235)
+      await move('.se', 60, 40)
+      await by(active, '最大化').click()
+      await move('.handle', 0, 60)
+      const restored = await active.boundingBox()
+      assert(Math.abs(restored.width - 651) < 2 && restored.y > 70)
+      await move('.handle', 80, 78)
       console.log('M2 窗口操作通过')
       if (process.env.STAGE === '2') continue
-      await page.evaluate(() => {
-        localStorage.clear()
-        indexedDB.deleteDatabase('keyval-store')
-      })
-      await page.goto(url)
+      await page.reload()
       await active.waitFor()
       const shot = async (name) => {
         if (process.env.SHOTS) await page.screenshot({ path: process.env.SHOTS + '/' + name + '.png' })
@@ -79,13 +86,122 @@ try {
       assert.equal(await folders.count(), 6)
       const row = await folders.evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().top))
       assert.equal(new Set(row).size, 1)
-      await by(page.locator('nav'), '组合数学').dblclick()
+      const desktop = by(page.locator('nav'), '组合数学')
+      const home = await desktop.boundingBox()
+      await move(desktop, -130, 65, true)
+      assert(Math.abs((await desktop.boundingBox()).x - home.x) < 2)
+      await move(desktop, -125, 45)
+      const moved = await desktop.boundingBox()
+      assert(Math.abs(moved.x - home.x + 125) < 2 && Math.abs(moved.y - home.y - 45) < 2)
+      const grid = active.locator('.grid [data-folder]')
+      const first = grid.first(),
+        second = grid.nth(1)
+      const a = await first.boundingBox(),
+        other = await second.boundingBox()
+      await move(first, 12, 0)
+      assert(Math.abs((await second.boundingBox()).x - other.x) < 2)
+      await move(first, other.x - a.x, 0)
+      assert(Math.abs((await second.boundingBox()).x - a.x) < 2)
+      await move(first, 0, 100)
+      assert(Math.abs((await first.boundingBox()).y - a.y - 100) < 2)
+      assert.equal(await page.locator('.window').count(), 1)
+      await page.reload()
+      await first.waitFor()
+      assert(Math.abs((await desktop.boundingBox()).x - moved.x) < 2)
+      assert(Math.abs((await first.boundingBox()).y - a.y - 100) < 2)
+      await move('.se', -150, -30)
+      assert(await active.locator('.places').isVisible())
+      const boxes = await grid.evaluateAll((nodes) =>
+        nodes.map((n) => n.getBoundingClientRect().toJSON()),
+      )
+      assert(
+        boxes.every((r, i) =>
+          boxes.every(
+            (s, j) =>
+              i === j ||
+              s.right <= r.left + 1 ||
+              s.left >= r.right - 1 ||
+              s.top >= r.bottom - 1 ||
+              s.bottom <= r.top + 1,
+          ),
+        ),
+      )
+      await move('.se', 150, 30)
+      await page.waitForFunction(
+        () => document.querySelector('.active .grid [data-folder]').style.translate,
+      )
+      assert(Math.abs((await first.boundingBox()).y - a.y - 100) < 2)
+      await by(active, '列表视图').click()
+      assert.equal(
+        await active
+          .locator('.files.list .item')
+          .first()
+          .evaluate((n) => n.style.translate),
+        '',
+      )
+      await by(active, '图标视图').click()
+      await by(active, '更多操作').click()
+      await popup('整理文件夹图标').click()
+      assert(
+        Math.abs((await first.boundingBox()).x - a.x) < 2 &&
+          Math.abs((await first.boundingBox()).y - a.y) < 2,
+      )
+      await by(page, '显示').click()
+      await popup('整理桌面图标').click()
+      assert(Math.abs((await desktop.boundingBox()).x - home.x) < 2)
+      const narrow = await b.newPage({ viewport: { width: 800, height: 660 } })
+      narrow.setDefaultTimeout(5000)
+      narrow.on('pageerror', (e) => errors.push(e.message))
+      await narrow.goto(url)
+      const finder = narrow.locator('.dir.active')
+      const file = (label) => by(finder.locator('.files'), label)
+      await by(finder.locator('.places'), '全部资料').waitFor()
+      const finderKey = await finder.getAttribute('data-key')
+      await file('组合数学').dblclick()
+      await file('生成函数').dblclick()
+      await file('普通生成函数').waitFor()
+      assert.equal(await narrow.locator('.dir').count(), 1)
+      assert.equal(await finder.getAttribute('data-key'), finderKey)
+      assert(await finder.locator('.places').isVisible())
+      await narrow.goBack()
+      await file('生成函数').waitFor()
+      await narrow.goForward()
+      await file('普通生成函数').waitFor()
+      await by(finder, '后退').click()
+      await by(finder, '列表视图').click()
+      await file('生成函数').press('Enter')
+      await file('普通生成函数').waitFor()
+      await by(finder, '后退').click()
+      await file('生成函数').click({ button: 'right' })
+      await narrow.getByRole('menuitem', { name: '打开', exact: true }).click()
+      await file('普通生成函数').waitFor()
+      assert.equal(await narrow.locator('.dir').count(), 1)
+      assert.equal(await finder.getAttribute('data-key'), finderKey)
+      assert(await finder.locator('.files.list').isVisible())
+      await by(finder, '后退').click()
+      await by(finder, '前进').click()
+      await file('普通生成函数').waitFor()
+      await by(finder, '后退').click()
+      await by(finder.locator('.places'), '图论').dblclick()
+      await file('最短路').waitFor()
+      await narrow.goBack()
+      await file('生成函数').waitFor()
+      await narrow.goBack()
+      await file('普通生成函数').waitFor()
+      assert.equal(await narrow.locator('.dir').count(), 1)
+      await narrow.close()
+      await desktop.dblclick()
       await by(page.locator('nav'), '图论').dblclick()
       assert.equal(await page.locator('.window').count(), 3)
       await by(active, '列表视图').click()
       await by(page.locator('nav'), '组合数学').dblclick()
       assert.equal(await active.locator('.files.grid').count(), 1)
-      await by(active.locator('.files'), '生成函数').click({ button: 'right' })
+      const sub = by(active.locator('.files'), '生成函数')
+      const start = await sub.boundingBox()
+      await move(sub, 20, 100)
+      assert(Math.abs((await sub.boundingBox()).y - start.y - 100) < 2)
+      assert.equal(await page.locator('.window').count(), 3)
+      await sub.click({ button: 'right' })
       await popup('在新窗口中打开').click()
       assert.equal(await page.locator('.window').count(), 4)
       await by(active.locator('.crumb'), '组合数学').click()
@@ -98,21 +214,69 @@ try {
       console.log('M3 多目录与历史通过')
       if (process.env.STAGE === '3') continue
       await page.goto(url + 'read/组合数学/生成函数/普通生成函数/#coeff')
-      await page.waitForSelector('math')
+      const coefficientOffset = () => {
+        const scroll = document.querySelector('.active .scroll')
+        const heading = scroll?.querySelector('[data-anchor="coeff"]')
+        return heading
+          ? heading.getBoundingClientRect().top - scroll.getBoundingClientRect().top
+          : Infinity
+      }
+      await active.locator('.tree .current').waitFor()
+      const delta = await page.evaluate(coefficientOffset)
+      await active.locator('.scroll').evaluate((el, dy) => {
+        el.scrollTop += dy + 2
+      }, delta)
+      // Block numbers in existing reading records include the former page header.
+      await page.waitForFunction((key) => {
+        const p = JSON.parse(localStorage.getItem(key))?.wins.at(-1)?.point
+        return p?.block === 5 && Math.abs(p.within - 2) < 2
+      }, 'mylib-v1:' + base)
       await page.reload()
-      await page.waitForSelector('math')
+      await page.waitForFunction(() => document.querySelector('.active .scroll')?.scrollTop > 0)
+      await active.locator('.tree .current').waitFor()
+      assert(Math.abs((await page.evaluate(coefficientOffset)) + 2) < 2)
       assert.equal(await page.locator('math').count(), 14)
       assert.equal(
         await page.evaluate(async () => {
           await document.fonts.ready
+          const fallback = await document.fonts.load('16px "Noto Sans SC"', '生成函数')
+          if (!fallback.length) return false
           return (
-            document.fonts.check('19.8px "Latin Modern Math"') &&
-            document.fonts.check('18px "Noto Serif SC"', '生成函数')
+            document.fonts.check('18px "Latin Modern Math"') &&
+            document.fonts.check('16px "Noto Sans SC"', '生成函数') &&
+            getComputedStyle(document.querySelector('.active .paper')).fontSize === '14.4px' &&
+            getComputedStyle(document.querySelector('.active .paper h1')).fontWeight === '400' &&
+            getComputedStyle(document.querySelector('.active .paper strong')).fontWeight === '500' &&
+            getComputedStyle(document.querySelector('.active .paper p')).color === 'rgb(33, 33, 33)' &&
+            getComputedStyle(document.querySelector('.active .paper')).fontFamily.includes(
+              'PingFang SC',
+            ) &&
+            getComputedStyle(document.querySelector('.active .body')).backgroundColor ===
+              'rgb(255, 255, 255)' &&
+            !document.querySelector('.paper .running')
           )
         }),
         true,
       )
+      const outline = active.locator('.outline')
+      const initialWidth = (await outline.boundingBox()).width
+      assert(initialWidth < (await active.boundingBox()).width * 0.17)
+      await move('.split', -22, 0)
+      assert((await outline.boundingBox()).width < initialWidth - 16)
+      await move('.split', 22, 0)
       await shot('reader')
+      const paper = active.locator('.paper')
+      const normal = await paper.boundingBox()
+      await by(active, '缩小').click()
+      const reduced = await paper.boundingBox()
+      const viewport = await active.locator('.scroll').boundingBox()
+      assert(Math.abs(reduced.width - normal.width * 0.9) < 1)
+      assert(Math.abs(reduced.x + reduced.width / 2 - viewport.x - viewport.width / 2) < 1)
+      assert(await paper.evaluate((el) => {
+        const s = getComputedStyle(el)
+        return s.borderWidth === '0px' && s.boxShadow === 'none'
+      }))
+      await active.getByTitle('重置缩放').click()
       await by(active, '从数列到幂级数').click()
       await by(active, '放大').click()
       await by(active, '阅读选项').click()
@@ -121,8 +285,8 @@ try {
       assert.equal(await page.locator('.window.read').count(), 2)
       await by(active, '系数提取').click()
       assert.notEqual(
-        await page.locator('.window.read:not(.active) .paper').evaluate((n) => n.style.fontSize),
-        await active.locator('.paper').evaluate((n) => n.style.fontSize),
+        await page.locator('.window.read:not(.active) .paper').evaluate((n) => getComputedStyle(n).fontSize),
+        await active.locator('.paper').evaluate((n) => getComputedStyle(n).fontSize),
       )
       await by(active, '文内查找').click()
       await active.getByLabel('查找文字').fill('练习')
@@ -203,6 +367,14 @@ try {
       const top = phone.locator('.window.active')
       await by(top.locator('.files'), '组合数学').tap()
       await by(top.locator('.files'), '生成函数').tap()
+      assert.equal(await phone.locator('.dir').count(), 1)
+      await by(top, '后退').tap()
+      await by(top.locator('.files'), '生成函数').tap()
+      await by(top, '侧栏').tap()
+      await by(top.locator('.places'), '组合数学').tap()
+      assert(!(await top.locator('.places').isVisible()))
+      await by(top.locator('.files'), '生成函数').tap()
+      assert.equal(await phone.locator('.dir').count(), 1)
       await by(top.locator('.files'), '普通生成函数').tap()
       await top.locator('math').first().waitFor()
       await by(top, '目录').tap()
