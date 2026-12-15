@@ -58,7 +58,15 @@ export async function collect(root, base = '/') {
     const kind = kindOf(p)
     if (isAsset(p) || kind === 'dir') continue
     const buf = fs.readFileSync(local)
-    const d = { kind, path: p, id: p, title: path.parse(p).name, size: buf.length, version: digest(buf) }
+    const d = {
+      kind,
+      path: p,
+      id: p,
+      title: path.parse(p).name,
+      size: buf.length,
+      modified: fs.statSync(local).mtime.getTime(),
+      version: digest(buf),
+    }
     if (kind === 'read' && !prepare(d, buf.toString())) continue
     if (kind === 'pdf') {
       const resource = (dir) => path.resolve('node_modules/pdfjs-dist/', dir) + '/'
@@ -102,8 +110,13 @@ export async function collect(root, base = '/') {
           id: 'dir/' + parent,
           title: path.basename(parent),
           kind: 'dir',
+          size: 0,
           order: config.folders.includes(parent) ? config.folders.indexOf(parent) : undefined,
         })
+      // Only published documents contribute to the folder's details.
+      const folder = entries.get(parent)
+      folder.size += d.size
+      folder.modified = Math.max(folder.modified ?? d.modified, d.modified)
     }
     add(d)
   }

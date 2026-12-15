@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="1200" height="560" role="img" aria-labelledby="title">
+<title id="title">一致逼近的误差上界</title>
+<rect width="600" height="280" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M49 43L205 160L361 43" fill="#d9eff4" stroke="none" stroke-width="0"/>
+<path d="M25 238L390 238" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M383 234L390 238L383 242" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<path d="M49 251L49 17" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M45 24L49 17L53 24" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<text x="390" y="258" text-anchor="middle" fill="#263c50" font-size="15">x</text>
+<text x="35" y="23" text-anchor="middle" fill="#263c50" font-size="15">t</text>
+<path d="M49 199L101 238L361 43" fill="none" stroke="#15698a" stroke-width="2.1"/>
+<text x="101" y="259" text-anchor="middle" fill="#263c50" font-size="15">1</text>
+<path d="M49 160L153 238L361 82" fill="none" stroke="#8395a3" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="153" y="259" text-anchor="middle" fill="#263c50" font-size="15">2</text>
+<path d="M49 43L309 238L361 199" fill="none" stroke="#15698a" stroke-width="2.1"/>
+<text x="309" y="259" text-anchor="middle" fill="#263c50" font-size="15">5</text>
+<path d="M49 160L205 160" fill="none" stroke="#bf4b24" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M205 160L205 238" fill="none" stroke="#bf4b24" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="205" cy="160" r="4" fill="#bf4b24"/>
+<text x="34" y="165" text-anchor="middle" fill="#263c50" font-size="15">2</text>
+<text x="205" y="259" text-anchor="middle" fill="#263c50" font-size="15">3</text>
+<text x="205" y="78" text-anchor="middle" fill="#15698a" font-size="15">可行域</text>
+<text x="205" y="146" text-anchor="middle" fill="#bf4b24" font-size="15">(3, 2)</text>
+<path d="M411 96L438 96" fill="none" stroke="#15698a" stroke-width="2.5"/>
+<text x="448" y="101" text-anchor="start" fill="#263c50" font-size="15">|x − 1|，|x − 5|</text>
+<path d="M411 136L438 136" fill="none" stroke="#8395a3" stroke-width="2.5" stroke-dasharray="4 5"/>
+<text x="448" y="141" text-anchor="start" fill="#263c50" font-size="15">|x − 2|</text>
+<path d="M411 176L438 176" fill="none" stroke="#bf4b24" stroke-width="2.5"/>
+<text x="448" y="181" text-anchor="start" fill="#263c50" font-size="15">最小误差</text>
+</g>
+</svg>

@@ -114,6 +114,8 @@ export function prepare(doc, s) {
     throw where(doc, tree.children[0], e.message)
   }
   if (meta.draft === true) return false
+  if (meta.chapter !== undefined && (!Number.isSafeInteger(meta.chapter) || meta.chapter < 1))
+    throw where(doc, tree.children[0], 'chapter 必须为正整数')
   if (meta.legacy || config.legacy.some((dir) => doc.path.startsWith(dir + '/')))
     tree = parser.parse(legacy(s))
   for (const key of ['id', 'title', 'type', 'date', 'tags', 'order', 'author'])
@@ -130,7 +132,7 @@ export function prepare(doc, s) {
   doc.macros = { ...config.macros, ...meta.macros }
   doc.anchors = new Map()
   doc.toc = []
-  let chapter = 0,
+  let chapter = meta.chapter ?? 0,
     counts = {},
     parts = [],
     current = { heading: doc.title, anchor: '', body: '' }
@@ -153,7 +155,8 @@ export function prepare(doc, s) {
         i = 1
       if (!match) while (doc.anchors.has(id)) id = base + '-' + ++i
       register(n, id, title)
-      if (n.depth === 2) {
+      // 一篇对应一章时，所有小节共用该章的分类计数器。
+      if (n.depth === 2 && meta.chapter === undefined) {
         chapter++
         counts = {}
       }

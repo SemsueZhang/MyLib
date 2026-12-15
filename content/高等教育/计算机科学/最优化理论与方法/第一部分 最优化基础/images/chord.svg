@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="1200" height="560" role="img" aria-labelledby="title">
+<title id="title">抛物线及其弦和切线</title>
+<defs>
+<marker id="8395a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#8395a3"/></marker>
+<marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#15698a"/></marker>
+<marker id="bf4b24" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf4b24"/></marker>
+<marker id="263c50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#263c50"/></marker>
+</defs>
+<rect width="600" height="280" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M29 208L385 208" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<path d="M80 256L80 16" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<text x="383" y="228" fill="#263c50" text-anchor="middle" font-size="15">x</text>
+<text x="70" y="21" fill="#263c50" text-anchor="end" font-size="15">y</text>
+<path d="M205 208L205 168" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="205" y="229" fill="#263c50" text-anchor="middle" font-size="15">1</text>
+<text x="67" y="173" fill="#263c50" text-anchor="middle" font-size="15">1</text>
+<path d="M330 208L330 48" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="330" y="229" fill="#263c50" text-anchor="middle" font-size="15">2</text>
+<text x="67" y="53" fill="#263c50" text-anchor="middle" font-size="15">4</text>
+<text x="66" y="226" fill="#263c50" text-anchor="middle" font-size="15">0</text>
+<path d="M80 208L330 48" stroke="#bf4b24" stroke-width="2.1"/>
+<path d="M80 248L355 72" stroke="#263c50" stroke-width="1.9" stroke-dasharray="6 4"/>
+<path d="M36.25 203.1 L40.14 203.93 L44.03 204.69 L47.92 205.37 L51.81 205.97 L55.7 206.49 L59.59 206.93 L63.48 207.3 L67.38 207.59 L71.27 207.8 L75.16 207.94 L79.05 208 L82.94 207.98 L86.83 207.88 L90.72 207.71 L94.61 207.45 L98.5 207.12 L102.39 206.72 L106.28 206.23 L110.17 205.67 L114.06 205.03 L117.95 204.31 L121.84 203.52 L125.73 202.65 L129.63 201.7 L133.52 200.67 L137.41 199.56 L141.3 198.38 L145.19 197.12 L149.08 195.78 L152.97 194.37 L156.86 192.88 L160.75 191.31 L164.64 189.66 L168.53 187.94 L172.42 186.13 L176.31 184.25 L180.2 182.3 L184.09 180.26 L187.98 178.15 L191.88 175.96 L195.77 173.69 L199.66 171.35 L203.55 168.92 L207.44 166.42 L211.33 163.85 L215.22 161.19 L219.11 158.46 L223 155.65 L226.89 152.76 L230.78 149.8 L234.67 146.76 L238.56 143.64 L242.45 140.44 L246.34 137.16 L250.23 133.81 L254.12 130.38 L258.02 126.87 L261.91 123.29 L265.8 119.63 L269.69 115.89 L273.58 112.07 L277.47 108.18 L281.36 104.2 L285.25 100.15 L289.14 96.03 L293.03 91.82 L296.92 87.54 L300.81 83.18 L304.7 78.74 L308.59 74.23 L312.48 69.63 L316.38 64.96 L320.27 60.22 L324.16 55.39 L328.05 50.49 L331.94 45.51 L335.83 40.45 L339.72 35.32 L343.61 30.11 L347.5 24.82" stroke="#15698a" fill="none" stroke-width="2.4"/>
+<circle cx="80" cy="208" r="4" fill="#bf4b24"/>
+<circle cx="330" cy="48" r="4" fill="#bf4b24"/>
+<circle cx="205" cy="168" r="4" fill="#15698a"/>
+<path d="M205 128L205 168" stroke="#8395a3" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M405 80L431 80" stroke="#15698a" stroke-width="2.2"/>
+<text x="440" y="85" fill="#263c50" text-anchor="start" font-size="15">函数　y = x²</text>
+<path d="M405 124L431 124" stroke="#bf4b24" stroke-width="2.2"/>
+<text x="440" y="129" fill="#263c50" text-anchor="start" font-size="15">弦　　y = 2x</text>
+<path d="M405 168L431 168" stroke="#263c50" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="440" y="173" fill="#263c50" text-anchor="start" font-size="15">切线　y = 2x − 1</text>
+</g>
+</svg>

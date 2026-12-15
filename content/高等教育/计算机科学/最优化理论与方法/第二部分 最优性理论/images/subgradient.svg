@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 247" width="1200" height="494" role="img" aria-labelledby="title">
+<title id="title">绝对值函数及其次微分</title>
+<defs>
+<marker id="8395a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#8395a3"/></marker>
+<marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#15698a"/></marker>
+<marker id="bf4b24" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf4b24"/></marker>
+<marker id="263c50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#263c50"/></marker>
+</defs>
+<rect width="600" height="247" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M300 20L300 214" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M25 118L276 118" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<path d="M147 213L147 16" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<text x="274" y="138" fill="#263c50" text-anchor="middle" font-size="15">x</text>
+<text x="137" y="21" fill="#263c50" text-anchor="end" font-size="15">y</text>
+<path d="M37 35L257 201" stroke="#bf4b24" stroke-width="1.65" stroke-dasharray="5 4"/>
+<path d="M37 201L257 35" stroke="#bf4b24" stroke-width="1.65" stroke-dasharray="5 4"/>
+<path d="M37 118L257 118" stroke="#bf4b24" stroke-width="2"/>
+<path d="M37 35 L147 118 L257 35" stroke="#15698a" fill="none" stroke-width="2.8"/>
+<circle cx="147" cy="118" r="4" fill="#15698a"/>
+<text x="148" y="234" fill="#263c50" text-anchor="middle" font-size="15">f(x) = |x|</text>
+<path d="M321 118L578 118" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<path d="M451 213L451 16" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<text x="576" y="138" fill="#263c50" text-anchor="middle" font-size="15">x</text>
+<text x="441" y="21" fill="#263c50" text-anchor="end" font-size="15">s</text>
+<path d="M342 183L451 183" stroke="#15698a" stroke-width="2.8"/>
+<path d="M451 53L558 53" stroke="#15698a" stroke-width="2.8"/>
+<path d="M451 53L451 183" stroke="#bf4b24" stroke-width="3.2"/>
+<circle cx="451" cy="53" r="4" fill="#bf4b24"/>
+<circle cx="451" cy="183" r="4" fill="#bf4b24"/>
+<text x="436" y="59" fill="#263c50" text-anchor="middle" font-size="15">1</text>
+<text x="469" y="189" fill="#263c50" text-anchor="middle" font-size="15">−1</text>
+<text x="436" y="136" fill="#263c50" text-anchor="middle" font-size="15">0</text>
+<text x="450" y="234" fill="#263c50" text-anchor="middle" font-size="15">s ∈ ∂f(x)</text>
+</g>
+</svg>

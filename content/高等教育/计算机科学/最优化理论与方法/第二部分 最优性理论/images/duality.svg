@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 257" width="1200" height="514" role="img" aria-labelledby="title">
+<title id="title">原问题最优值与对偶下界</title>
+<defs>
+<marker id="8395a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#8395a3"/></marker>
+<marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#15698a"/></marker>
+<marker id="bf4b24" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf4b24"/></marker>
+<marker id="263c50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#263c50"/></marker>
+</defs>
+<rect width="600" height="257" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M300 20L300 212" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M30 191L277 191" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<path d="M48 203L48 17" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<text x="275" y="211" fill="#263c50" text-anchor="middle" font-size="15">λ</text>
+<text x="38" y="22" fill="#263c50" text-anchor="end" font-size="15">q</text>
+<path d="M48 57L263 57" stroke="#bf4b24" stroke-width="1.9" stroke-dasharray="6 4"/>
+<path d="M148 57L148 191" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M48 191 L50.5 184.38 L53 177.94 L55.5 171.65 L58 165.54 L60.5 159.59 L63 153.82 L65.5 148.2 L68 142.76 L70.5 137.48 L73 132.38 L75.5 127.43 L78 122.66 L80.5 118.05 L83 113.62 L85.5 109.34 L88 105.24 L90.5 101.3 L93 97.54 L95.5 93.93 L98 90.5 L100.5 87.23 L103 84.14 L105.5 81.2 L108 78.44 L110.5 75.84 L113 73.42 L115.5 71.15 L118 69.06 L120.5 67.13 L123 65.38 L125.5 63.78 L128 62.36 L130.5 61.1 L133 60.01 L135.5 59.09 L138 58.34 L140.5 57.75 L143 57.34 L145.5 57.08 L148 57 L150.5 57.08 L153 57.33 L155.5 57.75 L158 58.34 L160.5 59.09 L163 60.01 L165.5 61.1 L168 62.36 L170.5 63.78 L173 65.38 L175.5 67.13 L178 69.06 L180.5 71.15 L183 73.42 L185.5 75.84 L188 78.44 L190.5 81.2 L193 84.14 L195.5 87.23 L198 90.5 L200.5 93.93 L203 97.54 L205.5 101.3 L208 105.24 L210.5 109.34 L213 113.61 L215.5 118.05 L218 122.66 L220.5 127.43 L223 132.38 L225.5 137.48 L228 142.76 L230.5 148.2 L233 153.82 L235.5 159.59 L238 165.54 L240.5 171.65 L243 177.93 L245.5 184.38 L248 191" stroke="#15698a" fill="none" stroke-width="2.4"/>
+<circle cx="148" cy="57" r="4" fill="#15698a"/>
+<text x="34" y="61" fill="#263c50" text-anchor="middle" font-size="15">1</text>
+<text x="148" y="211" fill="#263c50" text-anchor="middle" font-size="15">1</text>
+<text x="248" y="211" fill="#263c50" text-anchor="middle" font-size="15">2</text>
+<text x="34" y="209" fill="#263c50" text-anchor="middle" font-size="15">0</text>
+<text x="147" y="240" fill="#263c50" text-anchor="middle" font-size="15">强对偶　p* = d* = 1</text>
+<path d="M340 48L576 48" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<path d="M362 204L362 16" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<text x="574" y="68" fill="#263c50" text-anchor="middle" font-size="15">λ</text>
+<text x="352" y="21" fill="#263c50" text-anchor="end" font-size="15">q</text>
+<path d="M362 48L558 48" stroke="#bf4b24" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M362 84L451 84" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M451 48L451 84" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M362 192 L451 84 L558 127.28" stroke="#15698a" fill="none" stroke-width="2.3"/>
+<circle cx="451" cy="84" r="4" fill="#15698a"/>
+<text x="450" y="39" fill="#263c50" text-anchor="middle" font-size="15">½</text>
+<text x="347" y="52" fill="#263c50" text-anchor="middle" font-size="15">0</text>
+<text x="349" y="89" fill="#263c50" text-anchor="end" font-size="15">−½</text>
+<text x="349" y="197" fill="#263c50" text-anchor="end" font-size="15">−2</text>
+<path d="M498 48L498 84" stroke="#bf4b24" stroke-width="1.6"/>
+<path d="M493 84L503 84" stroke="#bf4b24" stroke-width="1.6"/>
+<path d="M493 48L503 48" stroke="#bf4b24" stroke-width="1.6"/>
+<text x="508" y="74" fill="#bf4b24" text-anchor="start" font-size="14">间隙</text>
+<text x="452" y="240" fill="#263c50" text-anchor="middle" font-size="15">正间隙　p* − d* = ½</text>
+</g>
+</svg>

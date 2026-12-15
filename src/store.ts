@@ -26,7 +26,7 @@ export type Win = {
   trail: string[]
   index: number
   selected?: string
-  list?: boolean
+  folderViews?: Record<string, 'grid' | 'list'>
   placesOpen?: boolean
   query?: string
   global?: boolean

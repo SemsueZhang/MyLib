@@ -11,6 +11,7 @@ export type Doc = {
   pages?: number
   tags?: string[]
   size?: number
+  modified?: number
   version?: string
   toc?: Heading[]
 }

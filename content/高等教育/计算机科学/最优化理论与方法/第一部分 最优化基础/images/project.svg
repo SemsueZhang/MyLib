@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="1200" height="560" role="img" aria-labelledby="title">
+<title id="title">正方形的两种投影</title>
+<rect width="600" height="280" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M300 22L300 258" fill="none" stroke="#dbe5ea" stroke-width="1.2"/>
+<path d="M53 206L159 206L159 100L53 100L53 206" fill="#d9eff4" stroke="#15698a" stroke-width="1.8"/>
+<path d="M159 34L159 223" fill="none" stroke="#8395a3" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M159 153L212 153" fill="none" stroke="#bf4b24" stroke-width="2.8"/>
+<circle cx="159" cy="153" r="3.8" fill="#263c50"/>
+<circle cx="212" cy="153" r="3.8" fill="#bf4b24"/>
+<text x="149" y="175" text-anchor="end" fill="#263c50" font-size="15">p (2, 1)</text>
+<text x="218" y="141" text-anchor="middle" fill="#bf4b24" font-size="15">a (3, 1)</text>
+<text x="106" y="149" text-anchor="middle" fill="#15698a" font-size="15">C</text>
+<text x="135" y="252" text-anchor="middle" fill="#263c50" font-size="15">边上的投影</text>
+<path d="M159 143L169 143L169 153" fill="none" stroke="#8395a3" stroke-width="1.3"/>
+<path d="M353 206L459 206L459 100L353 100L353 206" fill="#d9eff4" stroke="#15698a" stroke-width="1.8"/>
+<path d="M396 37L519 160" fill="none" stroke="#8395a3" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M459 100L512 47" fill="none" stroke="#bf4b24" stroke-width="2.8"/>
+<circle cx="459" cy="100" r="3.8" fill="#263c50"/>
+<circle cx="512" cy="47" r="3.8" fill="#bf4b24"/>
+<text x="449" y="122" text-anchor="end" fill="#263c50" font-size="15">q (2, 2)</text>
+<text x="518" y="51" text-anchor="start" fill="#bf4b24" font-size="15">b (3, 3)</text>
+<text x="406" y="149" text-anchor="middle" fill="#15698a" font-size="15">C</text>
+<text x="435" y="252" text-anchor="middle" fill="#263c50" font-size="15">顶点上的投影</text>
+</g>
+</svg>

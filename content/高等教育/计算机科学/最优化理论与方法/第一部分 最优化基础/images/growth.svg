@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="1200" height="560" role="img" aria-labelledby="title">
+<title id="title">相同目标误差下的两个区间</title>
+<rect width="600" height="280" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M23 216L383 216" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M376 212L383 216L376 220" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<path d="M204 223L204 16" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M200 23L204 16L208 23" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<text x="383" y="236" text-anchor="middle" fill="#263c50" font-size="15">x</text>
+<text x="190" y="22" text-anchor="middle" fill="#263c50" font-size="15">y</text>
+<path d="M35 178.25L374 178.25" fill="none" stroke="#263c50" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M85.84 26.59L88.79 35.94L91.75 45.05L94.7 53.93L97.66 62.57L100.61 70.98L103.56 79.15L106.52 87.08L109.47 94.77L112.43 102.23L115.38 109.45L118.33 116.44L121.29 123.19L124.24 129.7L127.2 135.97L130.15 142.01L133.1 147.81L136.06 153.37L139.01 158.7L141.97 163.79L144.92 168.65L147.87 173.26L150.83 177.64L153.78 181.79L156.74 185.69L159.69 189.36L162.64 192.8L165.6 195.99L168.55 198.95L171.51 201.68L174.46 204.16L177.41 206.41L180.37 208.42L183.32 210.2L186.28 211.74L189.23 213.04L192.18 214.11L195.14 214.93L198.09 215.53L201.05 215.88L204 216L206.95 215.88L209.91 215.53L212.86 214.93L215.82 214.11L218.77 213.04L221.72 211.74L224.68 210.2L227.63 208.42L230.59 206.41L233.54 204.16L236.49 201.68L239.45 198.95L242.4 195.99L245.36 192.8L248.31 189.36L251.26 185.69L254.22 181.79L257.17 177.64L260.13 173.26L263.08 168.65L266.03 163.79L268.99 158.7L271.94 153.37L274.9 147.81L277.85 142.01L280.8 135.97L283.76 129.7L286.71 123.19L289.67 116.44L292.62 109.45L295.57 102.23L298.53 94.77L301.48 87.08L304.44 79.15L307.39 70.98L310.34 62.57L313.3 53.93L316.25 45.05L319.21 35.94L322.16 26.59" fill="none" stroke="#15698a" stroke-width="2.5"/>
+<path d="M47.86 34.88L51.76 52.33L55.67 68.48L59.57 83.4L63.47 97.17L67.38 109.83L71.28 121.45L75.18 132.1L79.09 141.81L82.99 150.66L86.9 158.69L90.8 165.96L94.7 172.51L98.61 178.4L102.51 183.67L106.41 188.36L110.32 192.53L114.22 196.2L118.12 199.43L122.03 202.24L125.93 204.68L129.83 206.78L133.74 208.57L137.64 210.09L141.54 211.36L145.45 212.42L149.35 213.28L153.25 213.98L157.16 214.53L161.06 214.96L164.96 215.29L168.87 215.54L172.77 215.71L176.68 215.83L180.58 215.91L184.48 215.96L188.39 215.98L192.29 215.99L196.19 216L200.1 216L204 216L207.9 216L211.81 216L215.71 215.99L219.61 215.98L223.52 215.96L227.42 215.91L231.32 215.83L235.23 215.71L239.13 215.54L243.04 215.29L246.94 214.96L250.84 214.53L254.75 213.98L258.65 213.28L262.55 212.42L266.46 211.36L270.36 210.09L274.26 208.57L278.17 206.78L282.07 204.68L285.97 202.24L289.88 199.43L293.78 196.2L297.68 192.53L301.59 188.36L305.49 183.67L309.39 178.4L313.3 172.51L317.2 165.96L321.11 158.69L325.01 150.66L328.91 141.81L332.82 132.1L336.72 121.45L340.62 109.83L344.53 97.17L348.43 83.4L352.33 68.48L356.24 52.33L360.14 34.88" fill="none" stroke="#bf4b24" stroke-width="2.5"/>
+<path d="M151.25 178.25L151.25 217" fill="none" stroke="#15698a" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="151.25" cy="178.25" r="3.8" fill="#15698a"/>
+<text x="151.25" y="238" text-anchor="middle" fill="#15698a" font-size="17">−¼</text>
+<path d="M98.5 178.25L98.5 217" fill="none" stroke="#bf4b24" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="98.5" cy="178.25" r="3.8" fill="#bf4b24"/>
+<text x="98.5" y="238" text-anchor="middle" fill="#bf4b24" font-size="17">−½</text>
+<path d="M256.75 178.25L256.75 217" fill="none" stroke="#15698a" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="256.75" cy="178.25" r="3.8" fill="#15698a"/>
+<text x="256.75" y="238" text-anchor="middle" fill="#15698a" font-size="17">¼</text>
+<path d="M309.5 178.25L309.5 217" fill="none" stroke="#bf4b24" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="309.5" cy="178.25" r="3.8" fill="#bf4b24"/>
+<text x="309.5" y="238" text-anchor="middle" fill="#bf4b24" font-size="17">½</text>
+<text x="204" y="237" text-anchor="middle" fill="#263c50" font-size="15">0</text>
+<path d="M411 83L438 83" fill="none" stroke="#15698a" stroke-width="2.5"/>
+<text x="448" y="88" text-anchor="start" fill="#263c50" font-size="15">f(x) = x²</text>
+<path d="M411 124L438 124" fill="none" stroke="#bf4b24" stroke-width="2.5"/>
+<text x="448" y="129" text-anchor="start" fill="#263c50" font-size="15">g(x) = x⁴</text>
+<path d="M411 165L438 165" fill="none" stroke="#263c50" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="448" y="170" text-anchor="start" fill="#263c50" font-size="15">高度 1/16</text>
+<path d="M98.5 259L309.5 259" fill="none" stroke="#bf4b24" stroke-width="3"/>
+<path d="M151.25 249L256.75 249" fill="none" stroke="#15698a" stroke-width="3"/>
+</g>
+</svg>

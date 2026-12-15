@@ -14,7 +14,7 @@ function snapshot() {
     favorites,
     progress,
     icons,
-    wins: wins.map(({ key, path, rect, min, max, trail, index, list, point, section }) => ({
+    wins: wins.map(({ key, path, rect, min, max, trail, index, folderViews, point, section }) => ({
       key,
       path,
       id: docAt(path).id,
@@ -23,7 +23,7 @@ function snapshot() {
       max,
       trail,
       index,
-      list,
+      folderViews,
       point,
       section,
     })),
@@ -104,7 +104,8 @@ export async function restore() {
           key: v.key,
           min: !!v.min,
           max: !!v.max,
-          list: !!v.list,
+          // Older snapshots also saved false for folders whose view was never changed.
+          folderViews: v.folderViews ?? ('list' in v && v.list === true ? { [d.id]: 'list' } : undefined),
           section: typeof v.section === 'string' ? v.section : undefined,
           rect: mobile() ? v.rect : clamp(v.rect),
           point: p,

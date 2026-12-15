@@ -40,6 +40,47 @@ test('公开清单、全文、编号与相对链接', async (t) => {
   assert(!html.includes('{#'))
   assert.equal(manifest.find((d) => d.title === '补充阅读').pages, 3)
 })
+test('指定章号时按类别跨小节连续编号，引用与标题同步', async (t) => {
+  const src = temp(t, {
+    '讲义.md': [
+      '---\nchapter: 3\norder: 12\n---',
+      '# 第3章 凸函数',
+      '## 3.1 凸性 {#convex}',
+      ':::definition\n定义内容\n:::',
+      ':::example\n示例\n:::',
+      '## 3.2 一阶判据 {#first}',
+      ':::theorem{#lower}\n下界\n:::',
+      ':::example\n示例\n:::',
+      '## 3.3 二阶判据 {#second}',
+      ':::theorem{#criterion}\n判据\n:::',
+      ':::definition\n定义内容\n:::',
+      ':ref{target="#lower"}',
+    ].join('\n\n'),
+    '引用.md': ':ref{target="./讲义.md#criterion"}',
+  })
+  const { manifest, outputs } = await collect(src)
+  const body = (name) => outputs.get(manifest.find((d) => d.path === name).body.slice(1)).text
+  assert.deepEqual(body('讲义.md').match(/(?:定义|例|定理) \d+\.\d+/g), [
+    '定义 3.1', '例 3.1', '定理 3.1', '例 3.2', '定理 3.2', '定义 3.2', '定理 3.1',
+  ])
+  assert.match(body('引用.md'), /#criterion">定理 3\.2<\/a>/)
+})
+test('列表中的目录大小和修改日期只汇总公开文档', async (t) => {
+  const root = temp(t, {
+    '课程/讲义.md': '引言',
+    '课程/理论/习题.md': '练习',
+    '课程/理论/草稿.md': '---\ndraft: true\n---\n未公开',
+    '课程/理论/_drafts/文档.md': '隐藏',
+  })
+  fs.utimesSync(path.join(root, '课程/讲义.md'), 100, 100)
+  fs.utimesSync(path.join(root, '课程/理论/习题.md'), 200, 200)
+  const { manifest } = await collect(root)
+  const entry = (p) => manifest.find((d) => d.path === p)
+  assert.equal(entry('课程/讲义.md').modified, 100000)
+  assert.equal(entry('课程/理论').size, Buffer.byteLength('练习'))
+  assert.equal(entry('课程').size, Buffer.byteLength('引言练习'))
+  assert.equal(entry('课程').modified, 200000)
+})
 test('草稿、代码、HTML、图片与受控组件', async (t) => {
   const src = temp(t, {
     'a b/讲义.md':
@@ -60,6 +101,8 @@ test('构建拒绝无效资料', async (t) => {
   for (const md of [
     '---\ndraft: "true"\n---\n私有',
     '---\nDraft: true\n---\n私有',
+    '---\nchapter: 0\n---\n无效章号',
+    '---\nchapter: 3.1\n---\n无效章号',
     '---\ndraft: true\n私有',
     '[无](missing.md)',
     '[越界](../other.md)',

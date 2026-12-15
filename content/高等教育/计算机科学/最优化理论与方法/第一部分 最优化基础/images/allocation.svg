@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title">
+<title id="title">预算约束下的最小平方损失</title>
+<defs>
+<marker id="8395a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#8395a3"/></marker>
+<marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#15698a"/></marker>
+<marker id="bf4b24" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf4b24"/></marker>
+<marker id="263c50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#263c50"/></marker>
+</defs>
+<rect width="600" height="300" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="78,254 243,254 78,89" fill="#dbeff4" stroke="none" stroke-width="2"/>
+<path d="M133 34L133 254" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M78 199L326 199" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M188 34L188 254" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M78 144L326 144" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M243 34L243 254" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M78 89L326 89" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M298 34L298 254" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M78 34L326 34" stroke="#d7e1e7" stroke-width="1"/>
+<path d="M53 254L337 254" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<path d="M78 267L78 19" stroke="#8395a3" stroke-width="1.15" marker-end="url(#8395a3)"/>
+<text x="335" y="274" fill="#263c50" text-anchor="middle" font-size="15">x₁</text>
+<text x="68" y="24" fill="#263c50" text-anchor="end" font-size="15">x₂</text>
+<text x="78" y="277" fill="#263c50" text-anchor="middle" font-size="15">0</text>
+<text x="133" y="277" fill="#263c50" text-anchor="middle" font-size="15">1</text>
+<text x="65" y="204" fill="#263c50" text-anchor="end" font-size="15">1</text>
+<text x="188" y="277" fill="#263c50" text-anchor="middle" font-size="15">2</text>
+<text x="65" y="149" fill="#263c50" text-anchor="end" font-size="15">2</text>
+<text x="243" y="277" fill="#263c50" text-anchor="middle" font-size="15">3</text>
+<text x="65" y="94" fill="#263c50" text-anchor="end" font-size="15">3</text>
+<path d="M56 67L263 274" stroke="#15698a" stroke-width="2"/>
+<circle cx="243" cy="144" r="77.78" fill="none" stroke="#bf4b24" stroke-width="2.2"/>
+<circle cx="243" cy="144" r="44" fill="none" stroke="#e6ae93" stroke-width="1.4"/>
+<path d="M188 199L243 144" stroke="#263c50" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="188" cy="199" r="4" fill="#15698a"/>
+<circle cx="243" cy="144" r="4" fill="#bf4b24"/>
+<text x="252" y="136" fill="#bf4b24" text-anchor="start" font-size="17">a</text>
+<text x="182" y="218" fill="#15698a" text-anchor="middle" font-size="15">x*</text>
+<text x="116" y="219" fill="#15698a" text-anchor="middle" font-size="20">C</text>
+<path d="M362 72L388 72" stroke="#15698a" stroke-width="2.2"/>
+<text x="397" y="77" fill="#263c50" text-anchor="start" font-size="15">预算边界</text>
+<text x="397" y="102" fill="#263c50" text-anchor="start" font-size="15">x₁ + x₂ = 3</text>
+<path d="M362 138L388 138" stroke="#bf4b24" stroke-width="2.2"/>
+<text x="397" y="143" fill="#263c50" text-anchor="start" font-size="15">等值线  f(x) = 1</text>
+<path d="M362 172L550 172" stroke="#d7e1e7" stroke-width="1"/>
+<text x="363" y="202" fill="#263c50" text-anchor="start" font-size="15">需求点　 a = (3, 2)</text>
+<text x="363" y="235" fill="#263c50" text-anchor="start" font-size="15">最近点　 x* = (2, 1)</text>
+</g>
+</svg>

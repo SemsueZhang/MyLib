@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" width="1200" height="496" role="img" aria-labelledby="title">
+<title id="title">活跃约束的法向量和负梯度</title>
+<defs>
+<marker id="8395a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#8395a3"/></marker>
+<marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#15698a"/></marker>
+<marker id="bf4b24" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf4b24"/></marker>
+<marker id="263c50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#263c50"/></marker>
+</defs>
+<rect width="600" height="248" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="38,117 214,117 214,219 38,219" fill="#dbeff4" stroke="none" stroke-width="2"/>
+<path d="M38 117L365 117" stroke="#8395a3" stroke-width="1.4"/>
+<path d="M214 19L214 220" stroke="#8395a3" stroke-width="1.4"/>
+<path d="M214 52L344 52" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M344 52L344 117" stroke="#8395a3" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M214 117L344 117" stroke="#15698a" stroke-width="2.4" marker-end="url(#15698a)"/>
+<path d="M214 117L214 52" stroke="#15698a" stroke-width="2.4" marker-end="url(#15698a)"/>
+<path d="M214 117L344 52" stroke="#bf4b24" stroke-width="2.4" marker-end="url(#bf4b24)"/>
+<circle cx="214" cy="117" r="3.8" fill="#263c50"/>
+<text x="227" y="140" fill="#263c50" text-anchor="start" font-size="15">(2, 1)</text>
+<text x="71" y="108" fill="#263c50" text-anchor="middle" font-size="15">x₂ = 1</text>
+<text x="225" y="207" fill="#263c50" text-anchor="start" font-size="15">x₁ = 2</text>
+<text x="120" y="175" fill="#15698a" text-anchor="middle" font-size="15">可行域</text>
+<text x="194" y="78" fill="#15698a" text-anchor="middle" font-size="15">e₂</text>
+<text x="307" y="139" fill="#15698a" text-anchor="middle" font-size="15">2e₁</text>
+<text x="294" y="39" fill="#bf4b24" text-anchor="middle" font-size="15">−∇f</text>
+<path d="M395 83L421 83" stroke="#15698a" stroke-width="2.2"/>
+<text x="430" y="88" fill="#263c50" text-anchor="start" font-size="15">法向分量</text>
+<path d="M395 127L421 127" stroke="#bf4b24" stroke-width="2.2"/>
+<text x="430" y="132" fill="#263c50" text-anchor="start" font-size="15">负梯度</text>
+<text x="396" y="178" fill="#263c50" text-anchor="start" font-size="15">−∇f = 2e₁ + e₂</text>
+</g>
+</svg>

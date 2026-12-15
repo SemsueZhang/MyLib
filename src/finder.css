@@ -139,9 +139,6 @@
 .grid .folder {
   width: clamp(32px, 6.17cqw, 60px);
 }
-.grid small {
-  display: none;
-}
 .item.selected {
   background: light-dark(#2576db28, #459aff54);
 }
@@ -206,7 +203,7 @@ nav .label {
 .thumb.format-pdf b {
   background: #e74a46;
 }
-.files.list button {
+.files.results button {
   display: flex;
   justify-content: flex-start;
   width: 100%;
@@ -215,8 +212,117 @@ nav .label {
   font-size: 13px;
   text-align: left;
 }
-.files.list .item:nth-child(even):not(.selected) {
+.files.list .item:nth-of-type(even):not(.selected) {
   background: var(--hover);
+}
+.files.details {
+  container: details / inline-size;
+  padding: 0 8px 6px;
+  scroll-padding-top: 32px;
+  --columns: minmax(0, 1fr) clamp(145px, 26%, 200px) clamp(80px, 14%, 112px);
+  --indent: 37px;
+  --secondary: light-dark(#78787b, #b7b7bc);
+}
+.listHead {
+  display: grid;
+  grid-template-columns: var(--columns);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 4px 0 5px;
+  margin-bottom: 5px;
+  background: var(--paper);
+  box-shadow: 0 1px var(--edge);
+  color: var(--secondary);
+}
+.listHead button {
+  height: 19px;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 11px;
+  border-radius: 0;
+}
+.listHead button:first-child {
+  padding-left: var(--indent);
+}
+.listHead button + button {
+  border-left: 1px solid var(--edge);
+}
+.listHead .sorted {
+  font-weight: 600;
+  color: var(--ink);
+}
+.listHead svg {
+  color: var(--secondary);
+  width: 13px;
+  height: 13px;
+}
+.details .item {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--columns);
+  text-align: left;
+  gap: 0;
+  min-height: 20px;
+  font-size: 13px;
+  border-radius: 8px;
+  position: relative;
+}
+.details .item .folder,
+.details .fileIcon {
+  position: absolute;
+  left: calc(var(--indent) - 21px);
+  width: 16px;
+  justify-self: start;
+}
+.details .fileIcon {
+  height: 17px;
+}
+.details .label {
+  padding: 0 8px 0 var(--indent);
+}
+.details .modified,
+.details .fileSize {
+  padding-left: 8px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.files.details .item.selected {
+  background: light-dark(#0666db, #135ebd);
+  color: white;
+  --secondary: #ffffffd9;
+}
+@container details (max-width: 465px) {
+  .details .listHead {
+    grid-template-columns: minmax(0, 1fr) 84px 62px;
+  }
+  .details .item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 44px;
+    padding-block: 4px;
+  }
+  .details .label {
+    grid-column: 1 / -1;
+  }
+  .details .modified {
+    padding-left: var(--indent);
+  }
+  .details .fileSize {
+    padding-right: 8px;
+  }
+  .details .modified,
+  .details .fileSize {
+    font-size: 11px;
+  }
+}
+@container details (max-width: 270px) {
+  .details .listHead button {
+    padding-inline: 4px;
+    gap: 1px;
+  }
+  .details .item {
+    --indent: 25px;
+  }
 }
 .list .folder {
   width: 21px;

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 235" width="1200" height="470" role="img" aria-labelledby="title">
+<title id="title">凸包和非负线性组合</title>
+<defs>
+<marker id="8395a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#8395a3"/></marker>
+<marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#15698a"/></marker>
+<marker id="bf4b24" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#bf4b24"/></marker>
+<marker id="263c50" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#263c50"/></marker>
+</defs>
+<rect width="600" height="235" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M300 21L300 209" stroke="#d7e1e7" stroke-width="1"/>
+<polygon points="48,172 239,145 113,39" fill="#dbeff4" stroke="#15698a" stroke-width="2"/>
+<circle cx="48" cy="172" r="4" fill="#15698a"/>
+<text x="48" y="193" fill="#15698a" text-anchor="middle" font-size="15">A</text>
+<circle cx="239" cy="145" r="4" fill="#15698a"/>
+<text x="239" y="166" fill="#15698a" text-anchor="middle" font-size="15">B</text>
+<circle cx="113" cy="39" r="4" fill="#15698a"/>
+<text x="113" y="28" fill="#15698a" text-anchor="middle" font-size="15">C</text>
+<circle cx="133" cy="119" r="4" fill="#bf4b24"/>
+<text x="144" y="119" fill="#bf4b24" text-anchor="start" font-size="15">z</text>
+<polygon points="353,170 565,135 437,23" fill="#dbeff4" stroke="none" stroke-width="2"/>
+<path d="M353 170L565 135" stroke="#15698a" stroke-width="2" marker-end="url(#15698a)"/>
+<path d="M353 170L437 23" stroke="#15698a" stroke-width="2" marker-end="url(#15698a)"/>
+<path d="M353 170L497 70" stroke="#bf4b24" stroke-width="2" marker-end="url(#bf4b24)"/>
+<text x="500" y="61" fill="#bf4b24" text-anchor="middle" font-size="15">u + v</text>
+<text x="344" y="188" fill="#263c50" text-anchor="middle" font-size="15">O</text>
+<circle cx="353" cy="170" r="3" fill="#15698a"/>
+<circle cx="449" cy="154" r="4" fill="#15698a"/>
+<text x="452" y="174" fill="#15698a" text-anchor="middle" font-size="15">u</text>
+<circle cx="401" cy="86" r="4" fill="#15698a"/>
+<text x="384" y="85" fill="#15698a" text-anchor="middle" font-size="15">v</text>
+<text x="150" y="213" fill="#263c50" text-anchor="middle" font-size="15">凸包</text>
+<text x="451" y="213" fill="#263c50" text-anchor="middle" font-size="15">凸锥</text>
+</g>
+</svg>

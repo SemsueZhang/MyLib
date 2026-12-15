@@ -151,6 +151,13 @@
     min-height: 44px;
     font-size: 14px;
   }
+  .files.details {
+    scroll-padding-top: 54px;
+  }
+  .listHead button {
+    gap: 2px;
+    padding-inline: 5px;
+  }
   .searchField {
     gap: 3px;
     font-size: 13px;

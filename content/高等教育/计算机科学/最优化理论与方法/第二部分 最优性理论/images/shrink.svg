@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="1200" height="560" role="img" aria-labelledby="title">
+<title id="title">软阈值与二次正则化</title>
+<rect width="600" height="280" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M23 139L388 139" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M381 135L388 139L381 143" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<path d="M204 259L204 15" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M200 22L204 15L208 22" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<text x="388" y="159" text-anchor="middle" fill="#263c50" font-size="15">b</text>
+<text x="190" y="21" text-anchor="middle" fill="#263c50" font-size="15">x</text>
+<path d="M44.75 218.63L363.25 59.38" fill="none" stroke="#15698a" stroke-width="2"/>
+<path d="M44.75 249.25L155 139L253 139L363.25 28.75" fill="none" stroke="#bf4b24" stroke-width="2.8"/>
+<circle cx="155" cy="139" r="3.8" fill="#bf4b24"/>
+<text x="149" y="123" text-anchor="middle" fill="#bf4b24" font-size="15">−1</text>
+<circle cx="253" cy="139" r="3.8" fill="#bf4b24"/>
+<text x="259" y="161" text-anchor="middle" fill="#bf4b24" font-size="15">1</text>
+<text x="216" y="165" text-anchor="middle" fill="#263c50" font-size="15">0</text>
+<path d="M411 94L438 94" fill="none" stroke="#bf4b24" stroke-width="2.5"/>
+<text x="448" y="99" text-anchor="start" fill="#263c50" font-size="15">软阈值</text>
+<path d="M411 136L438 136" fill="none" stroke="#15698a" stroke-width="2.5"/>
+<text x="448" y="141" text-anchor="start" fill="#263c50" font-size="15">二次正则化</text>
+<text x="468" y="184" text-anchor="middle" fill="#263c50" font-size="15">λ = 1</text>
+</g>
+</svg>

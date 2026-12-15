@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="1200" height="560" role="img" aria-labelledby="title">
+<title id="title">预算扰动与支撑直线</title>
+<rect width="600" height="280" rx="8" fill="#fafcfd"/>
+<g font-family="system-ui, PingFang SC, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 201L394 201" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M387 197L394 201L387 205" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<path d="M169 257L169 14" fill="none" stroke="#8395a3" stroke-width="1.2"/>
+<path d="M165 21L169 14L173 21" fill="#8395a3" stroke="#8395a3" stroke-width="1"/>
+<text x="394" y="221" text-anchor="middle" fill="#263c50" font-size="15">u</text>
+<text x="155" y="20" text-anchor="middle" fill="#263c50" font-size="15">P</text>
+<path d="M66.1 49.8L301.3 251.4" fill="none" stroke="#bf4b24" stroke-width="2.1"/>
+<path d="M46.99 101.46L370.39 240.06" fill="none" stroke="#263c50" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M67.57 21.07L70.68 25.54L73.78 29.95L76.89 34.31L79.99 38.61L83.1 42.85L86.2 47.04L89.31 51.18L92.41 55.25L95.52 59.27L98.62 63.24L101.73 67.15L104.83 71L107.94 74.79L111.05 78.53L114.15 82.22L117.26 85.84L120.36 89.41L123.47 92.93L126.57 96.39L129.68 99.79L132.78 103.13L135.89 106.42L138.99 109.66L142.1 112.83L145.2 115.95L148.31 119.02L151.42 122.03L154.52 124.98L157.63 127.87L160.73 130.71L163.84 133.5L166.94 136.22L170.05 138.89L173.15 141.51L176.26 144.07L179.36 146.57L182.47 149.02L185.57 151.41L188.68 153.74L191.78 156.02L194.89 158.24L198 160.4L201.1 162.51L204.21 164.56L207.31 166.56L210.42 168.5L213.52 170.38L216.63 172.21L219.73 173.98L222.84 175.7L225.94 177.36L229.05 178.96L232.15 180.5L235.26 181.99L238.37 183.43L241.47 184.81L244.58 186.13L247.68 187.39L250.79 188.6L253.89 189.75L257 190.85L260.1 191.89L263.21 192.87L266.31 193.8L269.42 194.67L272.52 195.49L275.63 196.25L278.74 196.95L281.84 197.6L284.95 198.19L288.05 198.72L291.16 199.2L294.26 199.62L297.37 199.99L300.47 200.3L303.58 200.55L306.68 200.75L309.79 200.89L312.89 200.97L316 201" fill="none" stroke="#15698a" stroke-width="2.6"/>
+<path d="M316 201L371.86 201" fill="none" stroke="#15698a" stroke-width="2.6"/>
+<circle cx="169" cy="138" r="4" fill="#bf4b24"/>
+<circle cx="169" cy="153.75" r="3.5" fill="#263c50"/>
+<text x="184" y="131" text-anchor="middle" fill="#bf4b24" font-size="15">1</text>
+<text x="159" y="167.75" text-anchor="end" fill="#263c50" font-size="18">¾</text>
+<path d="M316 198L316 205" stroke="#263c50" fill="none"/>
+<text x="316" y="244" text-anchor="middle" fill="#263c50" font-size="15">1</text>
+<text x="157" y="222" text-anchor="middle" fill="#263c50" font-size="15">0</text>
+<path d="M411 76L438 76" fill="none" stroke="#15698a" stroke-width="2.5"/>
+<text x="448" y="81" text-anchor="start" fill="#263c50" font-size="15">P(u)</text>
+<path d="M411 117L438 117" fill="none" stroke="#263c50" stroke-width="2.5" stroke-dasharray="5 5"/>
+<text x="448" y="122" text-anchor="start" fill="#263c50" font-size="15">λ = 1　¾ − u</text>
+<path d="M411 158L438 158" fill="none" stroke="#bf4b24" stroke-width="2.5"/>
+<text x="448" y="163" text-anchor="start" fill="#263c50" font-size="15">λ = 2　1 − 2u</text>
+</g>
+</svg>
