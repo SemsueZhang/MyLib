@@ -1,0 +1,214 @@
+@media screen and (max-width: 690px) {
+  .desk {
+    --bar: 42px;
+    background: var(--paper);
+  }
+  .desk:before {
+    filter: brightness(0.75);
+  }
+  .bar {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .bar button {
+    height: 42px;
+    padding: 0 9px;
+  }
+  .bar button:nth-child(3),
+  .bar button:nth-child(4),
+  .bar button[aria-label='显示桌面'] {
+    display: none;
+  }
+  .bar time {
+    font-size: 11px;
+    margin: 0 2px;
+  }
+  .dock,
+  .widgets,
+  main > nav,
+  .edge,
+  .window:not(.active) {
+    display: none;
+  }
+  main {
+    height: calc(100dvh - var(--bar));
+  }
+  .window.active {
+    position: absolute;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 17px 17px 0 0;
+    box-shadow: none;
+    background: var(--paper);
+  }
+  .window .handle {
+    height: 52px;
+    gap: 4px !important;
+    padding: 0 8px;
+    touch-action: auto;
+  }
+  .handle strong {
+    font-size: 15px;
+    max-width: 49vw;
+  }
+  .window .lights {
+    width: auto !important;
+  }
+  .lights button:not(:first-child),
+  .handle .zoom,
+  .handle .modes,
+  .places,
+  .handle .findBtn {
+    display: none;
+  }
+  .window .lights button:first-child,
+  .window .tool,
+  .window .pill button,
+  .pageInput button {
+    height: 40px;
+    width: 38px;
+    box-shadow: none;
+    color: var(--link);
+  }
+  .window .lights button:first-child span {
+    font-size: 0;
+    background: none;
+    box-shadow: none;
+    width: 100%;
+  }
+  .lights button:first-child span:after {
+    content: '';
+    width: 11px;
+    height: 11px;
+    transform: rotate(45deg);
+    border: solid var(--link);
+    border-width: 0 0 2px 2px;
+  }
+  .window .pill {
+    box-shadow: none;
+  }
+  .window .pill svg,
+  .window .tool svg,
+  .pageInput button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .dir .handle .pill {
+    display: none;
+  }
+  .dir .finderBody {
+    margin: 0;
+  }
+  .files.grid {
+    padding: 8px 10px;
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+    row-gap: 20px;
+  }
+  .files.grid button {
+    font-size: 13px;
+    gap: 9px;
+  }
+  .grid .folder {
+    width: 52px;
+  }
+  .grid .thumb {
+    height: 46px;
+  }
+  .crumb {
+    padding: 0 12px;
+    font-size: 13px;
+    min-height: calc(48px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .crumb button,
+  .searchField button,
+  .tree button {
+    min-height: 42px;
+  }
+  .files.list button,
+  .pop button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .searchField {
+    gap: 3px;
+    font-size: 13px;
+    padding: 3px 8px;
+  }
+  .searchField button {
+    min-width: 34px;
+  }
+  .searchField input,
+  .weatherPanel input,
+  .pageInput input {
+    font-size: 16px;
+  }
+  .window .outline {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(78vw, 300px) !important;
+    max-width: none;
+    z-index: 6;
+    background: var(--paper);
+  }
+  .tree button {
+    font-size: 15px;
+  }
+  .scroll {
+    padding: 0;
+  }
+  .paper {
+    width: 100%;
+    padding: 20px 17px 48vh;
+  }
+  .paper .running {
+    font-size: 11px;
+  }
+  .paper .display {
+    font-size: 0.95em;
+  }
+  .pdf .pageInput {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .pdf .pageInput button {
+    width: 28px;
+  }
+  .pdf .handle strong {
+    font-size: 13px;
+  }
+  .desk .tool {
+    flex-shrink: 0;
+  }
+}
+@media screen and (max-width: 375px) {
+  .bar time {
+    display: none;
+  }
+  .window .handle {
+    padding-inline: 3px;
+  }
+  .window .handle strong {
+    font-size: 13px;
+  }
+  .window .tool,
+  .window .lights button:first-child {
+    width: 33px;
+  }
+  .pdf .pageInput button {
+    width: 23px;
+  }
+  .pdf .pageInput input {
+    width: 36px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .desk {
+    --chrome: var(--paper);
+    --side: var(--paper);
+  }
+  .dock {
+    background: #696d79;
+  }
+}

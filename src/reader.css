@@ -1,0 +1,248 @@
+.read .handle,
+.pdf .handle {
+  gap: 8px;
+  border-bottom: 0.5px solid var(--edge);
+}
+.read .body,
+.pdf .body {
+  position: relative;
+  background: light-dark(#e2e4e8, #16161a);
+}
+.reading {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+.viewport {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+.scroll,
+.pdfScroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+.scroll {
+  padding: 14px 14px 0;
+  overflow-anchor: none;
+}
+.paper {
+  box-shadow: 0 1px 6px #19191918;
+  min-height: 100%;
+  padding-bottom: max(43vh, 180px);
+}
+.paper mark {
+  color: #222;
+  background: #ffe680;
+}
+.paper mark.match {
+  background: #ff9946;
+}
+.outline {
+  position: relative;
+  flex: none;
+  width: clamp(146px, 21cqw, 242px);
+  max-width: 43%;
+  background: var(--side);
+  border-right: 0.5px solid var(--edge);
+  padding: 12px 8px;
+}
+.outline.floating {
+  position: absolute;
+  inset: 0 auto 0 0;
+  max-width: 81%;
+  width: 224px !important;
+  background: var(--paper);
+  z-index: 6;
+  box-shadow: 4px 0 23px #0002;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #0003 !important;
+}
+.tree {
+  height: 100%;
+  overflow: auto;
+}
+.tree > b {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  padding: 3px 8px 10px;
+}
+.tree > div {
+  display: flex;
+  border-radius: 8px;
+  margin: 2px 0;
+  align-items: center;
+}
+.tree button {
+  font-size: 13px;
+  text-align: left;
+  padding: 7px 8px;
+  justify-content: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tree button:last-child {
+  flex: 1;
+}
+.tree button:first-child:not(:only-child) {
+  padding-inline: 2px;
+}
+.tree .current {
+  background: var(--blue);
+  color: #fff;
+}
+.split {
+  position: absolute;
+  right: -4px;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 3;
+  touch-action: none;
+}
+.zoom button:nth-child(2) {
+  width: 47px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pageInput {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.pageInput input {
+  width: 40px;
+  text-align: center;
+  padding: 3px;
+  font-size: inherit;
+  background: var(--hover);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+}
+.pageInput button {
+  width: 21px;
+  height: 26px;
+}
+.pdfScroll {
+  color-scheme: light;
+  padding-block: 10px;
+  --page-margin: 0 auto 10px;
+}
+.pdfScroll .pdfViewer .page {
+  box-sizing: content-box;
+  box-shadow: 0 1px 5px #0002;
+  margin: 0 auto 10px;
+}
+.warning {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--chrome);
+  max-width: 95%;
+}
+.zoomImage {
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 100;
+  cursor: zoom-out;
+}
+.zoomImage img {
+  max-height: 95vh;
+  max-width: 95vw;
+}
+@container win (max-width:640px) {
+  .pdf .handle .zoom,
+  .handle .findBtn {
+    display: none;
+  }
+  .scroll {
+    padding: 6px 6px 0;
+  }
+}
+@container win (max-width:475px) {
+  .handle .zoom {
+    display: none;
+  }
+  .handle {
+    gap: 5px !important;
+    padding-inline: 7px;
+  }
+  .pageInput {
+    gap: 1px;
+  }
+}
+@media print {
+  html,
+  body,
+  #root,
+  .desk,
+  .windows,
+  main,
+  .window.active,
+  .window.active .body,
+  .reading,
+  .viewport,
+  .scroll,
+  .paper {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    container-type: normal !important;
+    color: #000 !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+  }
+  .desk:before,
+  .bar,
+  nav,
+  .widgets,
+  .dock,
+  .pop,
+  .window:not(.active),
+  .handle,
+  .outline,
+  .searchField,
+  .edge,
+  .veil,
+  .toast,
+  .paper button,
+  .scrim {
+    display: none !important;
+  }
+  .paper {
+    font-size: 12pt !important;
+  }
+  .paper .display,
+  .paper pre {
+    break-inside: avoid;
+    overflow: visible;
+  }
+  .paper h2,
+  .paper h3 {
+    break-after: avoid;
+  }
+}

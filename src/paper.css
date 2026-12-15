@@ -1,0 +1,166 @@
+@import '@fontsource/noto-serif-sc/400.css';
+@import '@fontsource/noto-serif-sc/700.css';
+@font-face {
+  font-family: 'Latin Modern Math';
+  src: url(/fonts/latinmodern-math.otf);
+  font-display: swap;
+}
+.paper {
+  box-sizing: border-box;
+  width: min(100%, 740px);
+  min-height: 100%;
+  margin: auto;
+  padding: 2.3em clamp(16px, 6%, 54px) 30vh;
+  font:
+    400 18px/1.93 'Noto Serif SC',
+    'Songti SC',
+    serif;
+  background: var(--paper, #fff);
+  color: var(--ink, #1c2028);
+  overflow-wrap: anywhere;
+  user-select: text;
+  line-break: strict;
+  text-align: left;
+}
+.paper .running {
+  font: 12px/2 system-ui;
+  color: var(--muted, #616976);
+  border-bottom: 1px solid #85858555;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+}
+.paper h1 {
+  font-size: 1.53em;
+  text-align: center;
+  margin: 0.65em 0 1em;
+  line-height: 1.5;
+}
+.paper :is(h2, h3, h4, h5, h6) {
+  font-size: 1.12em;
+  margin: 1.65em 0 0.55em;
+  line-height: 1.6;
+}
+.paper h3,
+.paper h4 {
+  font-size: 1.03em;
+}
+.paper p {
+  margin: 0.7em 0;
+}
+.paper a {
+  color: var(--link, #1461b5);
+  text-underline-offset: 0.2em;
+}
+.paper math,
+.paper math * {
+  font-family: 'Latin Modern Math', math;
+}
+.paper math {
+  font-size: 1.1em;
+}
+.paper math mtext {
+  font-family: 'Noto Serif SC', serif;
+}
+.inlineMath {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.display {
+  overflow: auto;
+  padding: 0.55em 0.2em;
+  margin: 0.8em 0;
+}
+.display math {
+  min-width: max-content;
+}
+.paper .env {
+  margin: 1.3em 0;
+}
+.paper section.env > strong:first-child + p {
+  display: inline;
+  margin-left: 0.7em;
+}
+.paper .equation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.equation strong {
+  order: 2;
+  font-weight: 400;
+}
+.equation .display {
+  flex: 1;
+  margin: 0;
+}
+.paper summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.paper details {
+  border-left: 2px solid #969eaa63;
+  padding-left: 1em;
+  margin: 1.2em 0;
+}
+.paper table {
+  border-collapse: collapse;
+  display: block;
+  overflow: auto;
+  margin: 1em 0;
+}
+.paper th,
+.paper td {
+  border: 1px solid #9996;
+  padding: 0.2em 1em;
+}
+.paper img {
+  max-width: 100%;
+  cursor: zoom-in;
+}
+.paper pre,
+.binomial {
+  overflow: auto;
+  border-radius: 10px;
+  padding: 1em;
+  background: #8792a71a;
+  font:
+    0.86em/1.7 ui-monospace,
+    monospace;
+}
+.code {
+  position: relative;
+}
+.code button {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  color: #456;
+  background: #f3f5f9;
+  border: none;
+  padding: 4px 7px;
+  font: 12px system-ui;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pseudo .line:before {
+  counter-increment: line;
+  content: counter(line);
+  margin-right: 1.5em;
+  color: #676d73;
+}
+.pseudo {
+  counter-reset: line;
+}
+.binomial input {
+  vertical-align: middle;
+  accent-color: #1686ff;
+  max-width: 100%;
+}
+.binomial output {
+  display: block;
+  white-space: pre;
+  margin-top: 8px;
+}
