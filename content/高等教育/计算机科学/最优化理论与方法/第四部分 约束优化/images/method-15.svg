@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="1120" height="600" role="img">
+<title>投影梯度 条件梯度</title>
+<rect width="560" height="300" rx="12" fill="#f8fafc"/>
+<defs><clipPath id="plot"><rect x="62" y="51" width="468" height="205"/></clipPath></defs>
+<path d="M66 25h26" stroke="#116694" stroke-width="3"/>
+<text x="101" y="30" text-anchor="start" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#116694">投影梯度</text>
+<path d="M307 25h26" stroke="#c44a1b" stroke-width="3"/>
+<text x="342" y="30" text-anchor="start" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#c44a1b">条件梯度</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 62.00,51.00" fill="none"/>
+<text x="62.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="190.22,256.00 190.22,51.00" fill="none"/>
+<text x="190.21917808219177" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">1</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="318.44,256.00 318.44,51.00" fill="none"/>
+<text x="318.43835616438355" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">2</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="446.66,256.00 446.66,51.00" fill="none"/>
+<text x="446.6575342465753" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">3</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 530.00,256.00" fill="none"/>
+<text x="52" y="261.0" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,195.71 530.00,195.71" fill="none"/>
+<text x="52" y="200.70588235294116" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">1</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,135.41 530.00,135.41" fill="none"/>
+<text x="52" y="140.41176470588235" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">2</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,75.12 530.00,75.12" fill="none"/>
+<text x="52" y="80.11764705882354" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">3</text>
+<polyline clip-path="url(#plot)" stroke="#8196a6" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 530.00,256.00" fill="none"/>
+<polyline clip-path="url(#plot)" stroke="#8196a6" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 62.00,51.00" fill="none"/>
+<text x="550" y="278" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">x₁</text>
+<text x="40" y="32" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">x₂</text>
+<polyline clip-path="url(#plot)" stroke="#8196a6" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 446.66,256.00 62.00,75.12 62.00,256.00" fill="#e1eff6"/>
+<polyline clip-path="url(#plot)" stroke="#8196a6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3" points="62.00,256.00 446.66,135.41 318.44,195.71" fill="none"/>
+<circle cx="446.6575342465753" cy="135.41176470588235" r="4" stroke="white" stroke-width="1.4" fill="#8196a6"/>
+<text x="446.6575342465753" y="124.41176470588235" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">需求点</text>
+<polyline clip-path="url(#plot)" stroke="#116694" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 318.44,195.71" fill="none"/>
+<circle cx="62.0" cy="256.0" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="318.43835616438355" cy="195.70588235294116" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<polyline clip-path="url(#plot)" stroke="#c44a1b" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 446.66,256.00 318.44,195.71" fill="none"/>
+<circle cx="62.0" cy="256.0" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="446.6575342465753" cy="256.0" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="318.43835616438355" cy="195.70588235294116" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<text x="325" y="148" text-anchor="start" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">(2, 1)</text>
+</svg>

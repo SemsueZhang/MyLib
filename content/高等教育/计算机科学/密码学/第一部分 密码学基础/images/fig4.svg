@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">七个非零状态组成一个环，零状态单独固定。达到最长非零周期仍可由前三位预测下一位。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<path d="M117 62 L180 62" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M267 62 L330 62" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M417 62 L480 62" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M525 87 L525 199" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M483 226 L420 226" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M333 226 L270 226" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M202 201 L98 87" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<rect x="35.0" y="38.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="75" y="68.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">001</text>
+<rect x="185.0" y="38.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="225" y="68.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">010</text>
+<rect x="335.0" y="38.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="375" y="68.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">101</text>
+<rect x="485.0" y="38.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="525" y="68.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">011</text>
+<rect x="485.0" y="202.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="525" y="232.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">111</text>
+<rect x="335.0" y="202.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="375" y="232.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">110</text>
+<rect x="185.0" y="202.0" width="80" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="225" y="232.6" fill="#15698a" font-size="20" font-weight="600" text-anchor="middle">100</text>
+<rect x="300.0" y="125.0" width="76" height="40" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="338" y="150.94" fill="#b84820" font-size="18" font-weight="600" text-anchor="middle">000</text>
+<path d="M376 145 C445 188 445 100 379 136" fill="none" stroke="#b84820" stroke-width="2" marker-end="url(#b84820)"/>
+<text x="300" y="282.95" fill="#61788a" font-size="15" font-weight="500" text-anchor="middle">每一步丢弃最左位，将前两位异或后补到末尾</text></g></svg>

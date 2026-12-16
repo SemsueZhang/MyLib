@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">输出空间只有 256 个值时，20 次取样就很可能出现一对相同值，命中事先指定的值仍很少见。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<path d="M65 238.0 L560 238.0" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="39" y="242.29" fill="#61788a" font-size="13" font-weight="500" text-anchor="middle">0%</text>
+<path d="M65 186.75 L560 186.75" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="39" y="191.04" fill="#61788a" font-size="13" font-weight="500" text-anchor="middle">25%</text>
+<path d="M65 135.5 L560 135.5" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="39" y="139.79" fill="#61788a" font-size="13" font-weight="500" text-anchor="middle">50%</text>
+<path d="M65 84.25 L560 84.25" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="39" y="88.54" fill="#61788a" font-size="13" font-weight="500" text-anchor="middle">75%</text>
+<path d="M65 33.00000000000003 L560 33.00000000000003" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="39" y="37.29000000000003" fill="#61788a" font-size="13" font-weight="500" text-anchor="middle">100%</text>
+<text x="65.0" y="258.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">0</text>
+<text x="164.0" y="258.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">10</text>
+<text x="263.0" y="258.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">20</text>
+<text x="362.0" y="258.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">30</text>
+<text x="461.0" y="258.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">40</text>
+<text x="560.0" y="258.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">50</text>
+<circle cx="263.0" cy="128.70074886248358" r="5" fill="#15698a" stroke="none" stroke-width="2"/>
+<text x="308.0" y="148.65074886248357" fill="#15698a" font-size="15" font-weight="600" text-anchor="middle">53.3%</text>
+<polyline points="65.0,238.0 74.9,238.0 84.8,237.2 94.7,235.6 104.6,233.2 114.5,230.1 124.4,226.3 134.3,221.7 144.2,216.6 154.1,210.8 164.0,204.6 173.9,197.9 183.8,190.8 193.7,183.4 203.6,175.8 213.5,167.9 223.4,160.0 233.3,152.1 243.2,144.2 253.1,136.4 263.0,128.7 272.9,121.2 282.8,114.0 292.7,107.0 302.6,100.4 312.5,94.1 322.4,88.1 332.3,82.5 342.2,77.3 352.1,72.4 362.0,68.0 371.9,63.9 381.8,60.1 391.7,56.7 401.6,53.7 411.5,50.9 421.4,48.5 431.3,46.3 441.2,44.4 451.1,42.7 461.0,41.2 470.9,39.9 480.8,38.8 490.7,37.9 500.6,37.0 510.5,36.4 520.4,35.8 530.3,35.3 540.2,34.9 550.1,34.5 560.0,34.2" stroke="#15698a" fill="none" stroke-width="3"/>
+<circle cx="263.0" cy="222.5650036190612" r="5" fill="#b84820" stroke="none" stroke-width="2"/>
+<text x="308.0" y="212.5150036190612" fill="#b84820" font-size="15" font-weight="600" text-anchor="middle">7.5%</text>
+<polyline points="65.0,238.0 74.9,237.2 84.8,236.4 94.7,235.6 104.6,234.8 114.5,234.0 124.4,233.2 134.3,232.5 144.2,231.7 154.1,230.9 164.0,230.1 173.9,229.4 183.8,228.6 193.7,227.8 203.6,227.1 213.5,226.3 223.4,225.6 233.3,224.8 243.2,224.1 253.1,223.3 263.0,222.6 272.9,221.8 282.8,221.1 292.7,220.4 302.6,219.6 312.5,218.9 322.4,218.2 332.3,217.4 342.2,216.7 352.1,216.0 362.0,215.3 371.9,214.6 381.8,213.9 391.7,213.2 401.6,212.5 411.5,211.8 421.4,211.1 431.3,210.4 441.2,209.7 451.1,209.0 461.0,208.3 470.9,207.6 480.8,206.9 490.7,206.2 500.6,205.6 510.5,204.9 520.4,204.2 530.3,203.6 540.2,202.9 550.1,202.2 560.0,201.6" stroke="#b84820" fill="none" stroke-width="3"/>
+<text x="157" y="58.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">任意两值相同</text>
+<text x="442" y="184.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">命中指定值</text>
+<text x="310" y="285.95" fill="#23394c" font-size="15" font-weight="500" text-anchor="middle">不同输入的个数</text></g></svg>

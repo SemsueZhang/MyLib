@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">在模 17 的平面中，三条可能的直线都经过份额 (2, 11)，却给出不同截距。图中只画各整数横坐标上的剩余类。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<path d="M56 246 L405 246" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="36" y="250.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">0</text>
+<path d="M56 194 L405 194" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="36" y="198.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">4</text>
+<path d="M56 142 L405 142" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="36" y="146.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">8</text>
+<path d="M56 90 L405 90" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="36" y="94.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">12</text>
+<path d="M56 38 L405 38" fill="none" stroke="#d7e2e9" stroke-width="1" />
+<text x="36" y="42.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">16</text>
+<text x="60" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">0</text>
+<text x="102" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">1</text>
+<text x="144" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">2</text>
+<text x="186" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">3</text>
+<text x="228" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">4</text>
+<text x="270" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">5</text>
+<text x="312" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">6</text>
+<text x="354" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">7</text>
+<text x="396" y="269.62" fill="#61788a" font-size="14" font-weight="500" text-anchor="middle">8</text>
+<circle cx="60" cy="181" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="102" cy="142" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="144" cy="103" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="186" cy="64" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="228" cy="246" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="270" cy="207" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="312" cy="168" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="354" cy="129" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="396" cy="90" r="5.3" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="455" cy="50" r="5" fill="#15698a" stroke="none" stroke-width="2"/>
+<text x="517" y="55.28" fill="#15698a" font-size="16" font-weight="500" text-anchor="middle">5 + 3x</text>
+<circle cx="60" cy="129" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="102" cy="116" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="144" cy="103" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="186" cy="90" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="228" cy="77" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="270" cy="64" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="312" cy="51" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="354" cy="38" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="396" cy="246" r="5.3" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="455" cy="96" r="5" fill="#b84820" stroke="none" stroke-width="2"/>
+<text x="517" y="101.28" fill="#b84820" font-size="16" font-weight="500" text-anchor="middle">9 + x</text>
+<circle cx="60" cy="233" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="102" cy="168" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="144" cy="103" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="186" cy="38" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="228" cy="194" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="270" cy="129" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="312" cy="64" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="354" cy="220" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="396" cy="155" r="5.3" fill="#61788a" stroke="none" stroke-width="2"/>
+<circle cx="455" cy="142" r="5" fill="#61788a" stroke="none" stroke-width="2"/>
+<text x="517" y="147.28" fill="#61788a" font-size="16" font-weight="500" text-anchor="middle">1 + 5x</text>
+<circle cx="144" cy="103" r="9" fill="#ffffff" stroke="#23394c" stroke-width="2"/>
+<circle cx="144" cy="103" r="4" fill="#23394c" stroke="none" stroke-width="2"/>
+<text x="111" y="87.62" fill="#23394c" font-size="14" font-weight="600" text-anchor="middle">(2, 11)</text>
+<text x="498" y="213.28" fill="#23394c" font-size="16" font-weight="500" text-anchor="middle">已知一点</text>
+<text x="498" y="241.28" fill="#23394c" font-size="16" font-weight="500" text-anchor="middle">截距仍可任选</text></g></svg>

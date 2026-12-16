@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">密文 132 分别模 11 和 13。第一支始终为零，第二支利用指数周期，两条同余合起来唯一确定 11。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<rect x="20.0" y="125.5" width="106" height="49" rx="6" fill="#edf2f5" stroke="#23394c" stroke-width="1.5"/>
+<text x="73" y="155.94" fill="#23394c" font-size="18" font-weight="600" text-anchor="middle">c = 132</text>
+<path d="M126 150 L183 71" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<rect x="186.0" y="47.0" width="128" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="250" y="76.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">0  (mod 11)</text>
+<path d="M315 71 L395 71" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<text x="355" y="54.62" fill="#15698a" font-size="14" font-weight="500" text-anchor="middle">43 次幂</text>
+<rect x="398.0" y="47.0" width="64" height="48" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="430" y="77.27" fill="#15698a" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<path d="M463 71 L514 140" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<path d="M126 150 L183 226" fill="none" stroke="#b84820" stroke-width="1.8" marker-end="url(#b84820)" />
+<rect x="186.0" y="202.0" width="128" height="48" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="250" y="231.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">2  (mod 13)</text>
+<path d="M315 226 L395 226" fill="none" stroke="#b84820" stroke-width="1.8" marker-end="url(#b84820)" />
+<text x="355" y="209.62" fill="#b84820" font-size="14" font-weight="500" text-anchor="middle">43 次幂</text>
+<rect x="398.0" y="202.0" width="64" height="48" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="430" y="232.27" fill="#b84820" font-size="19" font-weight="600" text-anchor="middle">11</text>
+<path d="M463 226 L514 160" fill="none" stroke="#b84820" stroke-width="1.8" marker-end="url(#b84820)" />
+<rect x="516.5" y="127.0" width="61" height="46" rx="6" fill="#edf2f5" stroke="#23394c" stroke-width="1.5"/>
+<text x="547" y="156.27" fill="#23394c" font-size="19" font-weight="600" text-anchor="middle">11</text>
+<text x="301" y="155.28" fill="#61788a" font-size="16" font-weight="500" text-anchor="middle">按两个素数分别解密</text></g></svg>

@@ -1,0 +1,115 @@
+---
+id: python-course-9
+title: 第9章 字典与词频统计
+type: lecture
+order: 9
+chapter: 9
+tags: [Python, 字典, 列表推导式, 中文分词, 词频统计]
+---
+
+# 第9章 字典与词频统计
+
+字典把一个键映射到一个值。统计人物出场次数时，键可以是姓名，值可以是出现次数。不过，“玄德”和“刘备”若直接作为两个键，就会把同一个人的记录拆开。因此在计数之前，先要决定哪些文本应当归入同一项。
+
+## 9.1 键与值 {#dictionary}
+
+```python
+counts = {"刘备": 2}
+counts["关羽"] = counts.get("关羽", 0) + 1
+print("刘备" in counts, 2 in counts)
+print(list(counts.items()))
+```
+
+成员判断默认检查键，所以第一行是 `True False`。第二行得到 `[('刘备', 2), ('关羽', 1)]`。`items()` 同时提供键和值。字典保留插入顺序，更新已有值不会把对应的键移到末尾。
+
+读取不存在的 `counts[key]` 会抛出 `KeyError`。`get(key, 0)` 可以给出默认值，但不写入字典。`setdefault(key, [])` 则在键缺失时真正存入空列表，适合分组。`pop(key, default)` 删除并返回原值，键缺失时返回给定默认值。
+
+## 9.2 推导式 {#comprehension}
+
+```python
+words = ["玄德", "到", "刘备", "玄德"]
+positions = [i for i, word in enumerate(words) if word == "玄德"]
+print(positions)
+```
+
+结果为 `[0, 3]`。按顺序读这条推导式，先遍历带下标的词，再筛选满足条件的项，最后把下标放入结果。若只调用 `words.index("玄德")`，得到的只是第一个位置。
+
+嵌套推导式 `[w for row in rows for w in row]` 先取行再取词，与两层 `for` 的顺序一致。若还要跳过缺失字段、更新多个计数并记录错误，普通循环更能表明每个操作发生在哪一步。
+
+## 9.3 分词与归并 {#segment}
+
+中文句子中的词通常没有空格。使用第三方库 jieba 时，`jieba.lcut(text)` 会返回词列表，具体边界受词典和上下文影响。统计前先抽查人名、地名和标点，才能判断分词能否满足目标。以下用固定的分词结果把这一步与后面的算法分开。
+
+```python
+tokens = ["玄德", "曰", "关羽", "刘备", "将军", "云长", "刘备"]
+names = {"玄德": "刘备", "刘备": "刘备",
+         "云长": "关羽", "关羽": "关羽"}
+counts = {}
+for word in tokens:
+    if word in names:
+        person = names[word]
+        counts[person] = counts.get(person, 0) + 1
+print(counts)
+```
+
+结果为 `{'刘备': 3, '关羽': 2}`。这里的映射表只接受指向明确的称呼。单独的“将军”可能指多人，跳过它会漏记一些出现，但直接归给某个人则可能误记。结果应注明使用了哪些规则。
+
+## 9.4 排序与核验 {#rank}
+
+```python
+counts = {"刘备": 3, "关羽": 2, "张飞": 2}
+ranking = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
+print(ranking[:2])
+```
+
+排序先比较负次数，使频数大者在前。次数相同再按字符串顺序排列，故前两项为 `('刘备', 3)` 和 `('关羽', 2)`。这个次序按 Unicode 码位确定，和汉语拼音顺序不一定相同。
+
+一次遍历统计 $n$ 个词，普通散列表操作平均为常数时间。若有 $k$ 个不同人名，对所有结果排序需 $O(k\log k)$ 次比较。程序完成后可检查 `sum(counts.values())` 是否等于通过筛选的词数，再抽查几处原文，防止归并规则有误而总数仍然正确。
+
+## 习题
+
+:::exercise[默认值]
+空字典 `d` 上先执行 `d.get("甲", [])`，再执行 `d.setdefault("乙", []).append(2)`，最终内容是什么？
+
+*本章自编。*
+:::
+
+:::solution
+第一句没有写入，第二句先插入列表再修改它，得到 `{"乙": [2]}`。若把 `append` 的返回值重新赋给该键，反而会得到 `None`。
+:::
+
+:::exercise[逆向索引]
+给定姓名到班级的字典，构造班级到姓名列表的字典，保留同班的全部学生。
+
+*改编自《Think Python》第二版习题 11.2。*
+:::
+
+:::solution
+先令 `groups = {}`。在 `for name, cls in students.items():` 内执行 `groups.setdefault(cls, []).append(name)`。若直接反转键值，同班的旧记录就会被覆盖。
+:::
+
+:::exercise[字母频率]
+忽略大小写，对 `"BaabC"` 中的字母按出现次数从高到低排序，并列时按字母顺序。
+
+*改编自《Think Python》第二版习题 12.1。*
+:::
+
+:::solution
+先 `lower()`，再按字母累计，得到 `a: 2`、`b: 2`、`c: 1`。按 `(-次数, 字母)` 排序为 `a, b, c`，先出现的 `b` 在并列时排在 `a` 之后。
+:::
+
+:::exercise[截断与归并]
+原始词频为玄德 4、刘备 4、关羽 6。若先取出现最多的一个词，再合并别名，会错在哪里？
+
+*本章自编。*
+:::
+
+:::solution
+先取一个词只留下关羽，次数为六。先合并可知刘备出现八次，才是第一名。改变了分组，排序就必须重新计算。
+:::
+
+## 参考资料
+
+- Python 3 文档，[字典与循环技巧](https://docs.python.org/zh-cn/3/tutorial/datastructures.html)。
+- Python 3 文档，[排序指南](https://docs.python.org/zh-cn/3/howto/sorting.html)。
+- Allen Downey，《Think Python》第二版，[第 11 章](https://greenteapress.com/thinkpython2/html/thinkpython2012.html)、[第 12 章](https://greenteapress.com/thinkpython2/html/thinkpython2013.html)。

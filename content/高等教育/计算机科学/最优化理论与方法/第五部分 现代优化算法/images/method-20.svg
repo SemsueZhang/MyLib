@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="1120" height="600" role="img">
+<title>η = 0.1 η = 0.5</title>
+<rect width="560" height="300" rx="12" fill="#f8fafc"/>
+<defs><clipPath id="plot"><rect x="62" y="51" width="468" height="205"/></clipPath></defs>
+<path d="M66 25h26" stroke="#116694" stroke-width="3"/>
+<text x="101" y="30" text-anchor="start" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#116694">η = 0.1</text>
+<path d="M307 25h26" stroke="#c44a1b" stroke-width="3"/>
+<text x="342" y="30" text-anchor="start" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#c44a1b">η = 0.5</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 62.00,51.00" fill="none"/>
+<text x="62.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="140.00,256.00 140.00,51.00" fill="none"/>
+<text x="140.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">4</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="218.00,256.00 218.00,51.00" fill="none"/>
+<text x="218.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">8</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="296.00,256.00 296.00,51.00" fill="none"/>
+<text x="296.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">12</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="374.00,256.00 374.00,51.00" fill="none"/>
+<text x="374.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">16</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="452.00,256.00 452.00,51.00" fill="none"/>
+<text x="452.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">20</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="530.00,256.00 530.00,51.00" fill="none"/>
+<text x="530.0" y="277" text-anchor="middle" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">24</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 530.00,256.00" fill="none"/>
+<text x="52" y="261.0" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,207.19 530.00,207.19" fill="none"/>
+<text x="52" y="212.1904761904762" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0.25</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,158.38 530.00,158.38" fill="none"/>
+<text x="52" y="163.38095238095238" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0.5</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,109.57 530.00,109.57" fill="none"/>
+<text x="52" y="114.57142857142858" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">0.75</text>
+<polyline clip-path="url(#plot)" stroke="#dae3eb" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none" points="62.00,60.76 530.00,60.76" fill="none"/>
+<text x="52" y="65.76190476190476" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">1</text>
+<polyline clip-path="url(#plot)" stroke="#8196a6" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 530.00,256.00" fill="none"/>
+<polyline clip-path="url(#plot)" stroke="#8196a6" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="none" points="62.00,256.00 62.00,51.00" fill="none"/>
+<text x="550" y="278" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">k</text>
+<text x="40" y="32" text-anchor="end" font-size="15" font-family="system-ui,PingFang SC,sans-serif" fill="#20394d">误差</text>
+<polyline clip-path="url(#plot)" stroke="#116694" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" points="62.00,60.76 81.50,95.90 101.00,124.37 120.50,147.43 140.00,166.10 159.50,181.23 179.00,193.49 198.50,203.41 218.00,211.45 237.50,217.96 257.00,223.24 276.50,227.51 296.00,230.97 315.50,233.77 335.00,236.04 354.50,237.88 374.00,239.37 393.50,240.58 413.00,241.56 432.50,242.35 452.00,242.99 471.50,243.51 491.00,243.93 510.50,244.27 530.00,244.55" fill="none"/>
+<circle cx="62.0" cy="60.76190476190476" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="140.0" cy="166.10405990476187" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="218.0" cy="211.45040352449473" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="296.0" cy="230.97051754618246" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="374.0" cy="239.37328656798024" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="452.0" cy="242.99040310506797" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<circle cx="530.0" cy="244.547453169033" r="4" stroke="white" stroke-width="1.4" fill="#116694"/>
+<polyline clip-path="url(#plot)" stroke="#c44a1b" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="none" points="62.00,60.76 81.50,158.38 101.00,182.79 120.50,188.89 140.00,190.41 159.50,190.79 179.00,190.89 198.50,190.91 218.00,190.92 237.50,190.92 257.00,190.92 276.50,190.92 296.00,190.92 315.50,190.92 335.00,190.92 354.50,190.92 374.00,190.92 393.50,190.92 413.00,190.92 432.50,190.92 452.00,190.92 471.50,190.92 491.00,190.92 510.50,190.92 530.00,190.92" fill="none"/>
+<circle cx="62.0" cy="60.76190476190476" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="140.0" cy="190.41220238095238" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="218.0" cy="190.91864885602678" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="296.0" cy="190.92062716257004" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="374.0" cy="190.92063489032998" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="452.0" cy="190.92063492051653" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+<circle cx="530.0" cy="190.92063492063446" r="4" stroke="white" stroke-width="1.4" fill="#c44a1b"/>
+</svg>

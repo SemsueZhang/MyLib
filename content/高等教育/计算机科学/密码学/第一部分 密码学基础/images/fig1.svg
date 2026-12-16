@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">同一份有签名的报告可通过两次验签。批次检查排除旧报告，接收表排除同批副本。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<text x="90" y="41.28" fill="#61788a" font-size="16" font-weight="500" text-anchor="middle">收到的报告</text>
+<text x="226" y="41.28" fill="#61788a" font-size="16" font-weight="500" text-anchor="middle">签名</text>
+<text x="365" y="41.28" fill="#61788a" font-size="16" font-weight="500" text-anchor="middle">批次与状态</text>
+<text x="510" y="41.28" fill="#61788a" font-size="16" font-weight="500" text-anchor="middle">处理结果</text>
+<rect x="32.0" y="69.0" width="116" height="42" rx="6" fill="#f2f6fa" stroke="#61788a" stroke-width="1.5"/>
+<text x="90" y="95.28" fill="#61788a" font-size="16" font-weight="600" text-anchor="middle">周一 · 首次</text>
+<rect x="190.0" y="69.0" width="72" height="42" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="226" y="95.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">有效</text>
+<rect x="310.0" y="69.0" width="110" height="42" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="365" y="95.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">当日未收</text>
+<rect x="458.0" y="69.0" width="104" height="42" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="510" y="95.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">记入周一</text>
+<path d="M150 90 L186 90" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<path d="M264 90 L306 90" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<path d="M422 90 L454 90" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<rect x="32.0" y="144.0" width="116" height="42" rx="6" fill="#f2f6fa" stroke="#61788a" stroke-width="1.5"/>
+<text x="90" y="170.28" fill="#61788a" font-size="16" font-weight="600" text-anchor="middle">周一 · 副本</text>
+<rect x="190.0" y="144.0" width="72" height="42" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="226" y="170.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">有效</text>
+<rect x="310.0" y="144.0" width="110" height="42" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="365" y="170.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">当日已收</text>
+<rect x="458.0" y="144.0" width="104" height="42" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="510" y="170.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">忽略副本</text>
+<path d="M150 165 L186 165" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<path d="M264 165 L306 165" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<path d="M422 165 L454 165" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<rect x="32.0" y="219.0" width="116" height="42" rx="6" fill="#f2f6fa" stroke="#61788a" stroke-width="1.5"/>
+<text x="90" y="245.28" fill="#61788a" font-size="16" font-weight="600" text-anchor="middle">周二 · 旧件</text>
+<rect x="190.0" y="219.0" width="72" height="42" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="226" y="245.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">有效</text>
+<rect x="310.0" y="219.0" width="110" height="42" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="365" y="245.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">批次不符</text>
+<rect x="458.0" y="219.0" width="104" height="42" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="510" y="245.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">拒收旧件</text>
+<path d="M150 240 L186 240" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<path d="M264 240 L306 240" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" />
+<path d="M422 240 L454 240" fill="none" stroke="#61788a" stroke-width="1.8" marker-end="url(#61788a)" /></g></svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">模 32 的两个编码中心相距 16。落在 8 或 24 时到两个中心等距，严格小于 8 的误差不会越界。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<circle cx="286.0" cy="150.0" r="6" fill="#15698a" stroke="none" stroke-width="2"/>
+<text x="311.0" y="154.95" fill="#15698a" font-size="15" font-weight="600" text-anchor="middle">0</text>
+<circle cx="283.9824544423392" cy="170.48448381169345" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="278.0073509136851" cy="190.18176039833443" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="268.30430929176725" cy="208.33487446705823" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="255.2462120245875" cy="224.24621202458746" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<text x="272.9238815542512" y="246.87388155425117" fill="#15698a" font-size="15" font-weight="600" text-anchor="middle">4</text>
+<circle cx="239.33487446705823" cy="237.30430929176725" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="221.18176039833443" cy="247.00735091368512" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="201.48448381169348" cy="252.9824544423392" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="181.0" cy="255.0" r="6" fill="#61788a" stroke="none" stroke-width="2"/>
+<text x="181.0" y="284.95" fill="#61788a" font-size="15" font-weight="600" text-anchor="middle">8</text>
+<circle cx="160.51551618830655" cy="252.9824544423392" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="140.8182396016656" cy="247.00735091368512" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="122.6651255329418" cy="237.30430929176725" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="106.75378797541252" cy="224.2462120245875" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<text x="89.07611844574883" y="246.87388155425117" fill="#b84820" font-size="15" font-weight="600" text-anchor="middle">12</text>
+<circle cx="93.69569070823273" cy="208.33487446705823" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="83.9926490863149" cy="190.18176039833443" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="78.01754555766081" cy="170.4844838116935" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="76.0" cy="150.0" r="6" fill="#b84820" stroke="none" stroke-width="2"/>
+<text x="51.0" y="154.95000000000002" fill="#b84820" font-size="15" font-weight="600" text-anchor="middle">16</text>
+<circle cx="78.01754555766081" cy="129.51551618830652" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="83.99264908631488" cy="109.81823960166558" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="93.69569070823273" cy="91.6651255329418" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="106.7537879754125" cy="75.75378797541252" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<text x="89.0761184457488" y="63.026118445748835" fill="#b84820" font-size="15" font-weight="600" text-anchor="middle">20</text>
+<circle cx="122.66512553294177" cy="62.695690708232746" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="140.8182396016655" cy="52.99264908631491" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="160.5155161883065" cy="47.01754555766081" r="4" fill="#b84820" stroke="none" stroke-width="2"/>
+<circle cx="180.99999999999997" cy="45.0" r="6" fill="#61788a" stroke="none" stroke-width="2"/>
+<text x="180.99999999999997" y="24.95" fill="#61788a" font-size="15" font-weight="600" text-anchor="middle">24</text>
+<circle cx="201.48448381169348" cy="47.01754555766081" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="221.18176039833446" cy="52.9926490863149" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="239.3348744670582" cy="62.69569070823273" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="255.24621202458746" cy="75.7537879754125" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<text x="272.9238815542511" y="63.02611844574881" fill="#15698a" font-size="15" font-weight="600" text-anchor="middle">28</text>
+<circle cx="268.30430929176725" cy="91.66512553294177" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="278.00735091368506" cy="109.81823960166551" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<circle cx="283.9824544423392" cy="129.5155161883065" r="4" fill="#15698a" stroke="none" stroke-width="2"/>
+<path d="M181 54 L181 246" fill="none" stroke="#61788a" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="278.00735091368506" cy="109.81823960166551" r="8" fill="#ffffff" stroke="#15698a" stroke-width="2"/>
+<circle cx="367" cy="89" r="5" fill="#15698a" stroke="none" stroke-width="2"/>
+<text x="462" y="94.61" fill="#15698a" font-size="17" font-weight="500" text-anchor="middle">30 到 0 只差 2</text>
+<circle cx="93.69569070823273" cy="91.6651255329418" r="8" fill="#ffffff" stroke="#b84820" stroke-width="2"/>
+<circle cx="367" cy="150" r="5" fill="#b84820" stroke="none" stroke-width="2"/>
+<text x="462" y="155.61" fill="#b84820" font-size="17" font-weight="500" text-anchor="middle">19 到 16 只差 3</text>
+<circle cx="367" cy="211" r="5" fill="#61788a" stroke="none" stroke-width="2"/>
+<text x="462" y="216.61" fill="#61788a" font-size="17" font-weight="500" text-anchor="middle">8 和 24 正好等距</text></g></svg>

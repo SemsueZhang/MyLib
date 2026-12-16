@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">一次双向认证的简化握手。签名绑定身份和临时公钥，最后的确认消息还要用到本次协商的秘密。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<rect x="60.0" y="11.5" width="76" height="35" rx="6" fill="#edf2f5" stroke="#23394c" stroke-width="1.5"/>
+<text x="98" y="34.28" fill="#23394c" font-size="16" font-weight="600" text-anchor="middle">甲</text>
+<path d="M98 48 L98 280" fill="none" stroke="#61788a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="464.0" y="11.5" width="76" height="35" rx="6" fill="#edf2f5" stroke="#23394c" stroke-width="1.5"/>
+<text x="502" y="34.28" fill="#23394c" font-size="16" font-weight="600" text-anchor="middle">乙</text>
+<path d="M502 48 L502 280" fill="none" stroke="#61788a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="300" y="69.95" fill="#15698a" font-size="15" font-weight="500" text-anchor="middle">临时公钥 A、随机数</text>
+<path d="M100 78 L500 78" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<text x="300" y="109.95" fill="#15698a" font-size="15" font-weight="500" text-anchor="middle">临时公钥 B、随机数</text>
+<path d="M500 118 L100 118" fill="none" stroke="#15698a" stroke-width="1.8" marker-end="url(#15698a)" />
+<text x="300" y="149.95" fill="#23394c" font-size="15" font-weight="500" text-anchor="middle">甲对握手记录的签名</text>
+<path d="M100 158 L500 158" fill="none" stroke="#23394c" stroke-width="1.8" marker-end="url(#23394c)" />
+<text x="300" y="189.95" fill="#23394c" font-size="15" font-weight="500" text-anchor="middle">乙对握手记录的签名</text>
+<path d="M500 198 L100 198" fill="none" stroke="#23394c" stroke-width="1.8" marker-end="url(#23394c)" />
+<text x="300" y="229.95" fill="#b84820" font-size="15" font-weight="500" text-anchor="middle">甲的密钥确认</text>
+<path d="M100 238 L500 238" fill="none" stroke="#b84820" stroke-width="1.8" marker-end="url(#b84820)" />
+<text x="300" y="269.95" fill="#b84820" font-size="15" font-weight="500" text-anchor="middle">乙的密钥确认</text>
+<path d="M500 278 L100 278" fill="none" stroke="#b84820" stroke-width="1.8" marker-end="url(#b84820)" /></g></svg>

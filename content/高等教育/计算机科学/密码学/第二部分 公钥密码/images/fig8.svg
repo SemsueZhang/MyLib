@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="1200" height="600" role="img" aria-labelledby="title"><title id="title">模 23 的例子中取步长 4。右表保存前四个幂，左边从 13 走一步到 8，两边相遇给出指数 7。</title><defs><marker id="15698a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15698a"/></marker><marker id="b84820" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b84820"/></marker><marker id="61788a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#61788a"/></marker><marker id="23394c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23394c"/></marker></defs><g font-family="Arial, PingFang SC, sans-serif">
+<rect width="600" height="300" fill="white"/>
+<text x="150" y="37.61" fill="#23394c" font-size="17" font-weight="600" text-anchor="middle">大步 · 每次乘 13</text>
+<text x="450" y="37.61" fill="#23394c" font-size="17" font-weight="600" text-anchor="middle">小步 · 每次乘 2</text>
+<rect x="81.0" y="60.0" width="138" height="34" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="150" y="82.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">i = 0  →  13</text>
+<rect x="81.0" y="106.0" width="138" height="34" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="150" y="128.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">i = 1  →  8</text>
+<rect x="381.0" y="60.0" width="138" height="34" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="450" y="82.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">j = 0  →  1</text>
+<rect x="381.0" y="106.0" width="138" height="34" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="450" y="128.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">j = 1  →  2</text>
+<rect x="381.0" y="152.0" width="138" height="34" rx="6" fill="#eaf5f9" stroke="#15698a" stroke-width="1.5"/>
+<text x="450" y="174.28" fill="#15698a" font-size="16" font-weight="600" text-anchor="middle">j = 2  →  4</text>
+<rect x="381.0" y="198.0" width="138" height="34" rx="6" fill="#fdf0e9" stroke="#b84820" stroke-width="1.5"/>
+<text x="450" y="220.28" fill="#b84820" font-size="16" font-weight="600" text-anchor="middle">j = 3  →  8</text>
+<path d="M221 123 L378 213" fill="none" stroke="#b84820" stroke-width="1.8" marker-end="url(#b84820)" />
+<text x="298" y="140.28" fill="#b84820" font-size="16" font-weight="500" text-anchor="middle">相等</text>
+<text x="300" y="274.6" fill="#23394c" font-size="20" font-weight="600" text-anchor="middle">x = 1 × 4 + 3 = 7</text></g></svg>
