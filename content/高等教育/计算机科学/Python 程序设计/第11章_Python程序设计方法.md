@@ -58,7 +58,13 @@ def format_rate(rate):
 
 `parse_score` 的输入约定是字符串或 `None`。`int` 转换不成功时会抛出 `ValueError`，由知道记录位置的上层程序决定怎样提示。`pass_rate` 返回的是比例，`format_rate` 才把它变成百分数。若改成保留两位小数，无须重新检查统计循环。
 
-这样的分工也体现了 Python 之禅中强调的明确与可读性。用 `score is None` 明确排除缺失项，仅多写几个字符，却保留了零分和缺考的区别。
+### Python 之禅
+
+在一个新的解释器会话中执行 `import this`，首次导入时会打印 Tim Peters 写的《Python 之禅》。其中几条原则可以直接用刚才的程序检验。
+
+若把 `if score is None:` 简写成 `if not score:`，缺考与零分就会同时被跳过。原来 `["80", "", "0"]` 中有两人参加考试，现在只剩一人，及格率从 50% 变成了 100%。**显式优于隐式**，在这里意味着把要排除的情形准确地写出来。
+
+跳过缺考后，余下的语句都可以直接处理有效分数。用 `continue` 提前结束这一轮，免去了把累计和分档再缩进一层，这体现了**扁平优于嵌套**。但越界分数不能顺手用另一个 `continue` 略去。缺考是约定允许的输入，越界则需要有人更正。**错误不应被悄悄忽略**，具体怎样报告，要看哪一层掌握了出错记录的位置。
 
 :::example[追踪一次调用]
 对 `["80", "", "0"]`，`parse_score` 依次交回 `80`、`None` 和 `0`。两个计数器从 $(0,0)$ 变为 $(1,1)$，缺考时保持不变，最后变为 $(1,2)$。这里第一个数是及格人数，第二个数是有效人数。
@@ -68,7 +74,9 @@ def format_rate(rate):
 
 ## 11.3 自底向上测试 {#tests}
 
-先验收单个字段，再验收整组输入。下面的测试与上一节函数定义放在同一文件中。
+设计时先确定整份报告应满足什么要求，测试时可以反过来，先验收单个字段，再验收统计和显示。比如要检查百分比格式，直接调用 `format_rate(0.5)` 即可。即使文件读取部分尚未写完，也能确定这一步是否符合约定。
+
+`assert` 后面写的是预期成立的条件。通常运行时，条件为真，程序继续执行，条件为假，就会在这一行引发 `AssertionError`。下面的测试与上一节函数定义放在同一文件中。
 
 ```python
 assert parse_score(" 60 ") == 60
@@ -80,6 +88,8 @@ assert format_rate(pass_rate(["80", "", "0"])) == "50.0%"
 ```
 
 若最后一次断言失败，可以先检查比例是否为 `0.5`。比例正确时只需检查显示层，比例错误时再跟踪字段转换与累计过程。`assert` 适合说明测试预期，不能代替正式输入检查，因为优化模式可以关闭断言。
+
+若统计函数改为返回 `(及格人数, 有效人数)`，还要核对显示函数的形参。假定 `result = (2, 3)`，`format_summary(passed, total)` 接收两个实参，调用时应写 `format_summary(*result)`，等价于 `format_summary(2, 3)`。省掉星号只传入了一个元组。即使两个函数各自通过测试，组装后也会在这里失败。
 
 逐条列答案需要先知道正确值。有时即使尚未算出结果，我们也知道对输入做某些变换后，答案应满足什么关系。例如，改变行的次序、增加缺考记录、把整批记录重复一次，都不应改变这里定义的比例。
 
@@ -116,6 +126,8 @@ except ValueError as err:
 
 ## 11.4 组装与验证 {#integration}
 
+短列表让我们可以单独检查统计规则，却绕过了 CSV 的表头与字段划分。下面用 `StringIO` 代替磁盘文件，仍然让真实的 CSV 读取器、转换函数和报表函数依次工作。这样既能检查最终比例，也能检验读取器给出的那一列能否直接交给统计函数。
+
 ```python
 import csv
 from io import StringIO
@@ -127,7 +139,21 @@ if "score" not in (rows.fieldnames or []):
 print(format_rate(pass_rate(row["score"] for row in rows)))
 ```
 
-输出为 `50.0%`。表头缺少成绩列是整份文件的格式错误，某一行缺少成绩则按前面的约定处理。逐条读取时只需维护两个计数器，处理 $n$ 条定长记录的时间为 $O(n)$，统计本身只用常数个额外变量。
+输出为 `50.0%`。表头缺少成绩列是整份文件的格式错误，某一行缺少成绩则按前面的约定处理。
+
+传入 `pass_rate` 的 `row["score"] for row in rows` 是**生成器表达式**。每当统计循环需要一个新字段，它才从读取器取下一条记录，交出这一行的分数。作为调用中唯一的实参时，生成器表达式可以省略自己外面的一对圆括号。把最后一行展开，就能观察到读取的位置。下例重新建立读取器，以免沿用上面已经读完的输入。
+
+```python
+rows = csv.DictReader(StringIO("name,score\n甲,80\n乙,\n丙,0\n"))
+fields = (row["score"] for row in rows)
+print(next(fields))
+print(list(fields))
+print(list(fields))
+```
+
+第一次取出 `"80"`，第二次只剩 `['', '0']`，第三次得到 `[]`。若调试时先打印 `list(fields)` 看看内容，再把同一个生成器交给 `pass_rate`，报告就会变成“暂无成绩”。对只读一次的输入，检查也会消耗数据。
+
+直接逐条统计时，处理 $n$ 条定长记录的时间为 $O(n)$，只需常数个额外变量。这个测试验证了从文本到报告的衔接。正式使用时还应从一个实际文件读回相同的样本，检查路径和编码，这两步在 `StringIO` 中都没有发生。
 
 若需求改为“同一人的多次成绩只取最高分”，每行的含义已经变化。应在统计前按学号归并，并增加重复学号的测试。最终显示比例的那一层仍可沿用。
 
@@ -322,3 +348,4 @@ assert merged == best_scores(a + b) == {"甲": 90, "乙": 0}
 - Charles Severance，[《Python for Everybody》第 8 章](https://www.py4e.com/html3/08-lists)。
 - Charles Severance，[《Python for Everybody》第 9 章](https://www.py4e.com/html3/09-dictionaries)。
 - Charles Severance，[《Python for Everybody》第 7 章](https://www.py4e.com/html3/07-files)。
+- Python Enhancement Proposals，[PEP 20 – The Zen of Python](https://peps.python.org/pep-0020/)。
