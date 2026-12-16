@@ -9,9 +9,11 @@ tags: [Python, 字典, 列表推导式, 中文分词, 词频统计]
 
 # 第9章 字典与词频统计
 
-字典把一个键映射到一个值。统计人物出场次数时，键可以是姓名，值可以是出现次数。不过，“玄德”和“刘备”若直接作为两个键，就会把同一个人的记录拆开。因此在计数之前，先要决定哪些文本应当归入同一项。
+词频表中的一行由词和出现次数组成。统计小说里的人名时，原文中的“玄德”和“刘备”可以占两行，统计人物时却应归入同一行。字典提供了按名字读写次数的操作，究竟把哪个名字用作键，取决于统计的对象。
 
 ## 9.1 键与值 {#dictionary}
+
+若每遇到一个词都从头数它在全文中出现了多少次，同一段文字就得反复阅读。改为从左到右扫一遍，在每个名字旁记一笔即可。记到第 $i$ 个词时，表中已经保存了前 $i-1$ 个词的统计结果。新词只会改变其中一个计数。
 
 ```python
 counts = {"刘备": 2}
@@ -24,7 +26,32 @@ print(list(counts.items()))
 
 读取不存在的 `counts[key]` 会抛出 `KeyError`。`get(key, 0)` 可以给出默认值，但不写入字典。`setdefault(key, [])` 则在键缺失时真正存入空列表，适合分组。`pop(key, default)` 删除并返回原值，键缺失时返回给定默认值。
 
+:::example[第一次出现]
+若先写 `counts[word] += 1`，第一次遇到新词时，连加号左边需要的旧值都取不到。给未出现的词约定初值零，统一的更新式便是 `counts[word] = counts.get(word, 0) + 1`。
+
+| 读到的词 | 旧次数 | 写回后的表 |
+| --- | ---: | --- |
+| 玄德 | 0 | 玄德 1 |
+| 刘备 | 0 | 玄德 1，刘备 1 |
+| 玄德 | 1 | 玄德 2，刘备 1 |
+
+计数表可以回答“有几次”，却不能说明“是哪几次”。若需要回到原文复核，必须留下位置。
+:::
+
 ## 9.2 推导式 {#comprehension}
+
+先固定一个待查词。`enumerate` 依次给出下标和词，每次匹配时把下标追加到列表。
+
+```python
+words = ["玄德", "到", "刘备", "玄德"]
+positions = []
+for i, word in enumerate(words):
+    if word == "玄德":
+        positions.append(i)
+print(positions)
+```
+
+把追加的对象 `i` 放到最前面，再按原次序保留遍历和筛选的条件，就得到下面的列表推导式。
 
 ```python
 words = ["玄德", "到", "刘备", "玄德"]
@@ -35,6 +62,20 @@ print(positions)
 结果为 `[0, 3]`。按顺序读这条推导式，先遍历带下标的词，再筛选满足条件的项，最后把下标放入结果。若只调用 `words.index("玄德")`，得到的只是第一个位置。
 
 嵌套推导式 `[w for row in rows for w in row]` 先取行再取词，与两层 `for` 的顺序一致。若还要跳过缺失字段、更新多个计数并记录错误，普通循环更能表明每个操作发生在哪一步。
+
+### 从一个词到全部词
+
+如果查询对象经常变化，每查一个词都做一次遍历仍然很慢。可以把结果列表作为字典的值。
+
+```python
+words = ["玄德", "到", "刘备", "玄德"]
+index = {}
+for i, word in enumerate(words):
+    index.setdefault(word, []).append(i)
+print(index["玄德"], index.get("关羽", []))
+```
+
+输出 `[0, 3] []`。第一次遇到“玄德”时，空列表被放进字典，随后就在这张表里追加 0。下一次返回已有列表，因而能继续追加 3。若改成 `get(word, [])`，新词只会被追加到临时列表里，字典本身仍是空的。
 
 ## 9.3 分词与归并 {#segment}
 
@@ -54,7 +95,15 @@ print(counts)
 
 结果为 `{'刘备': 3, '关羽': 2}`。这里的映射表只接受指向明确的称呼。单独的“将军”可能指多人，跳过它会漏记一些出现，但直接归给某个人则可能误记。结果应注明使用了哪些规则。
 
+:::example[归并检查]
+若保留原词位置，归并后的“刘备”应当出现在下标 0、3、6。只看总数 3，我们无法知道程序是否漏掉了开头的“玄德”，又把“将军”误算了一次。把命中的位置代回词序列，就能分辨这两种计数相同的结果。
+
+还可以把未归入任何人物的词单独计数。上述七个词中，五个已归并，两个待排查。两部分相加必须等于原长度。这个等式可以发现漏处理记录，不能判断词典里的人名是否对应正确。
+:::
+
 ## 9.4 排序与核验 {#rank}
+
+从计数表取出前两名，还需规定并列时如何处理。把 `(姓名, 次数)` 作为排序对象时，直接排序首先比较姓名。若要频数优先，可以构造另一对只用于比较的值。
 
 ```python
 counts = {"刘备": 3, "关羽": 2, "张飞": 2}
@@ -66,7 +115,19 @@ print(ranking[:2])
 
 一次遍历统计 $n$ 个词，普通散列表操作平均为常数时间。若有 $k$ 个不同人名，对所有结果排序需 $O(k\log k)$ 次比较。程序完成后可检查 `sum(counts.values())` 是否等于通过筛选的词数，再抽查几处原文，防止归并规则有误而总数仍然正确。
 
+若规则改成“第二名并列者全部保留”，先在排好序的表中找到第二项的次数，再保留次数不小于它的所有项。本例会返回三人。只有一名或没有人时，直接使用已有结果，不去访问缺失的下标。
+
 ## 习题
+
+:::exercise[词表]
+若只想检查某个词是否出现过，将它存入字典时可以统一配什么值？怎样区分出现过与否？
+
+*改编自《Python for Everybody》习题 9.1。*
+:::
+
+:::solution
+可以给每个键统一赋 `None`，查询用 `word in d`。调用 `d.get(word)` 时，缺失键和已有的空值都可能得到 `None`。
+:::
 
 :::exercise[默认值]
 空字典 `d` 上先执行 `d.get("甲", [])`，再执行 `d.setdefault("乙", []).append(2)`，最终内容是什么？
@@ -76,6 +137,26 @@ print(ranking[:2])
 
 :::solution
 第一句没有写入，第二句先插入列表再修改它，得到 `{"乙": [2]}`。若把 `append` 的返回值重新赋给该键，反而会得到 `None`。
+:::
+
+:::exercise[按日汇总]
+以星期作为键统计 `["Mon", "Tue", "Mon"]`。怎样保证没有记录的周三也显示为零？
+
+*改编自《Python for Everybody》习题 9.2。*
+:::
+
+:::solution
+先用更新式 `d[x] = d.get(x, 0) + 1` 统计，再按预定日期列表逐个查询 `d.get(day, 0)`，依次为 2、1、0。只遍历已有键就不会出现周三。
+:::
+
+:::exercise[首次重复]
+按录入次序读 `["甲", "乙", "乙", "甲"]`，找最先发生的重复，并报告两处下标。
+
+*改编自《Think Python》第二版习题 11.4。*
+:::
+
+:::solution
+首次遇到一个键时存入当前下标，以后再遇到它就返回旧下标与当前下标。本例乙对应 1 与 2。若每轮先写后查，会覆盖旧位置。
 :::
 
 :::exercise[逆向索引]
@@ -88,6 +169,36 @@ print(ranking[:2])
 先令 `groups = {}`。在 `for name, cls in students.items():` 内执行 `groups.setdefault(cls, []).append(name)`。若直接反转键值，同班的旧记录就会被覆盖。
 :::
 
+:::exercise[分组层次]
+`a@x`、`b@x`、`a@y` 分别按完整地址和域名计数，键有多少种？
+
+*改编自《Python for Everybody》习题 9.5。*
+:::
+
+:::solution
+完整地址有三个键，各一次。每项按 `"@"` 拆分，取末段为键，得到 x 两次、y 一次。分组后无法据此恢复每个地址出现的次数。
+:::
+
+:::exercise[重排分组]
+把 `eat, tea, tan, ate, ant` 中能相互重排的词分成一组。构造可作字典键且保留重数的表示。
+
+*改编自《Think Python》第二版习题 12.2。*
+:::
+
+:::solution
+排序再连接，`"".join(sorted(word))`。得到 aet 对应 eat、tea、ate，ant 对应 tan、ant。按该键追加原词，保留输入顺序。
+:::
+
+:::exercise[小时分布]
+对 `"09:31"`、`"10:02"`、`"09:55"` 统计各小时条数。若还出现 `"9:15"`，怎样避免多一个键？
+
+*改编自《Python for Everybody》习题 10.2。*
+:::
+
+:::solution
+先按冒号切分，再把首段转成整数。加入第四项后，9 时三条，10 时一条。以整数排序，展示时再补前导零。
+:::
+
 :::exercise[字母频率]
 忽略大小写，对 `"BaabC"` 中的字母按出现次数从高到低排序，并列时按字母顺序。
 
@@ -96,6 +207,16 @@ print(ranking[:2])
 
 :::solution
 先 `lower()`，再按字母累计，得到 `a: 2`、`b: 2`、`c: 1`。按 `(-次数, 字母)` 排序为 `a, b, c`，先出现的 `b` 在并列时排在 `a` 之后。
+:::
+
+:::exercise[最高频并列]
+`d = {"乙": 2, "甲": 2, "丙": 1}`。不依赖录入顺序，返回所有最高频姓名。空表如何处理？
+
+*改编自《Python for Everybody》习题 9.4。*
+:::
+
+:::solution
+先排除空表，返回空列表。否则令 `m = max(d.values())`，返回 `sorted(k for k in d if d[k] == m)`。并列的乙和甲都保留，按码位排列。
 :::
 
 :::exercise[截断与归并]
@@ -108,8 +229,45 @@ print(ranking[:2])
 先取一个词只留下关羽，次数为六。先合并可知刘备出现八次，才是第一名。改变了分组，排序就必须重新计算。
 :::
 
+:::exercise[嵌套遍历]
+把 `[["甲", ""], [], ["乙", "甲"]]` 拉平成非空词列表，写出推导式并说明筛选位置。
+
+*本章自编。*
+:::
+
+:::solution
+`[w for row in rows for w in row if w]` 返回 `["甲", "乙", "甲"]`。条件检查的是单个词，要放在绑定 `w` 之后，空行本来就没有元素。
+:::
+
+:::exercise[后继统计]
+按原顺序读取 `"a b a c a b"`，记录每个词后面紧接的各个词分别出现多少次。最后一个词如何处理？
+
+*改编自《Think Python》第二版习题 13.8。*
+:::
+
+:::solution
+以当前词为外层键，后继词为内层键。最后一项没有后继，不创建虚构的配对。
+
+```python
+words = "a b a c a b".split()
+next_counts = {}
+for i in range(len(words) - 1):
+    w, v = words[i], words[i + 1]
+    if w not in next_counts:
+        next_counts[w] = {}
+    row = next_counts[w]
+    row[v] = row.get(v, 0) + 1
+print(next_counts)
+```
+
+a 后接 b 两次、c 一次，b 和 c 后各接 a 一次。总次数为 5，恰好等于词数减一。
+:::
+
 ## 参考资料
 
 - Python 3 文档，[字典与循环技巧](https://docs.python.org/zh-cn/3/tutorial/datastructures.html)。
 - Python 3 文档，[排序指南](https://docs.python.org/zh-cn/3/howto/sorting.html)。
 - Allen Downey，《Think Python》第二版，[第 11 章](https://greenteapress.com/thinkpython2/html/thinkpython2012.html)、[第 12 章](https://greenteapress.com/thinkpython2/html/thinkpython2013.html)。
+- Charles Severance，[《Python for Everybody》第 9 章](https://www.py4e.com/html3/09-dictionaries)。
+- Charles Severance，[《Python for Everybody》第 10 章](https://www.py4e.com/html3/10-tuples)。
+- Allen Downey，[《Think Python》第二版第 13 章](https://greenteapress.com/thinkpython2/html/thinkpython2014.html)。
