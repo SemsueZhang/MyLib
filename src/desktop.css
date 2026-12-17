@@ -59,7 +59,7 @@ button svg {
   --link: light-dark(#1258aa, #85bfff);
   --blue: light-dark(#0068db, #2879da);
   --chrome: light-dark(#eeeff2ea, #252731ed);
-  --bar: 27px;
+  --bar: var(--panel-top);
   color: var(--ink);
   height: 100dvh;
   isolation: isolate;
@@ -129,7 +129,8 @@ time {
 }
 main {
   position: relative;
-  height: calc(100% - var(--bar) - 61px);
+  height: calc(100% - var(--bar) - var(--panel-bottom));
+  margin-left: var(--panel-left);
 }
 .widgets {
   position: absolute;
@@ -477,7 +478,7 @@ nav button {
   box-shadow:
     0 2px 4px #0003,
     inset 0 1px 2px #fffa;
-  transition: 0.16s;
+  transition: transform 0.16s, background-color 0.16s;
 }
 .dock button:hover {
   transform: translateY(-1px) scale(1.09);

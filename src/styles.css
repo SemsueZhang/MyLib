@@ -1,0 +1,487 @@
+/* Desktop style picker */
+.bar .stylePicker {
+  gap: 5px;
+  font-size: 0.96em;
+}
+.stylePicker svg:last-child {
+  width: 12px;
+}
+.pop button[role='menuitemradio'] {
+  display: flex;
+  justify-content: start;
+  gap: 12px;
+  font-weight: 500;
+  padding: 8px 10px;
+  width: 194px;
+}
+.pop button[role='menuitemradio'] svg {
+  margin-left: auto;
+}
+.preview {
+  width: 54px;
+  height: 34px;
+  background: var(--wallpaper) center / cover;
+  border-radius: 5px;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.preview:before,
+.preview:after {
+  content: '';
+  position: absolute;
+  border-radius: 2px;
+}
+.preview:before {
+  inset: 7px 9px 8px 12px;
+  background: linear-gradient(to right, #e4e9efe8 26%, #fff 26%);
+  box-shadow: 0 1px 3px #0004;
+}
+.preview:after {
+  inset: auto 13px 1px;
+  height: 4px;
+  background: #fff9;
+}
+.preview.os-windows:after {
+  inset: auto 0 0;
+  background: #e4f2ff;
+}
+.preview.os-linux:after {
+  inset: 0;
+  height: auto;
+  border-top: 3px solid #18171b;
+  border-left: 5px solid #261a28;
+  background: none;
+}
+.preview.os-macos {
+  --wallpaper: url(/lake.jpg);
+}
+.os-windows {
+  --wallpaper: url(./windows.svg);
+}
+.os-linux {
+  --wallpaper: url(./linux.svg);
+}
+@media screen {
+  .desk:is(.os-windows, .os-linux):not(.blue):before {
+    background: var(--wallpaper) center / cover;
+    filter: none;
+  }
+  .os-windows {
+    font-family: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
+    --blue: light-dark(#0067b8, #126aba);
+    --link: light-dark(#005a9e, #82caff);
+    --side: light-dark(#f2f6fb, #25282e);
+    --chrome: light-dark(#f3f7fcf0, #24272bf5);
+    --selected: light-dark(#dbeaf9, #264260);
+    --radius: 5px;
+    --folder-back: #e99a20;
+    --folder-front: linear-gradient(#ffe187, #ffbe32);
+  }
+  .os-linux {
+    font-family: Ubuntu, Cantarell, 'Noto Sans', system-ui, sans-serif;
+    --blue: light-dark(#c03c0d, #ba3d14);
+    --link: light-dark(#a43810, #ffab85);
+    --side: light-dark(#f4f3f3, #2e2c2c);
+    --chrome: light-dark(#fafafa, #343232);
+    --selected: light-dark(#f7dfd5, #603522);
+    --radius: 8px;
+    --folder-back: #953e29;
+    --folder-front: linear-gradient(#ff9055, #ec5d2d);
+  }
+  .os-windows .bar {
+    background: light-dark(#eaf3ffeb, #1e2430ed);
+    backdrop-filter: blur(32px);
+    color: var(--ink);
+    text-shadow: none;
+    box-shadow: inset 0 1px #ffffff38;
+  }
+  .bar .panes {
+    width: 19px;
+    height: 19px;
+    background: linear-gradient(135deg, #1aaaff, #0052df);
+    mask: conic-gradient(#000 0 0) 0 0 / 45% 45% space;
+  }
+  .os-windows .bar button:hover {
+    background: var(--hover) !important;
+  }
+  .os-linux .bar {
+    background: #181719;
+  }
+  :is(.os-windows, .os-linux) .folder {
+    background: var(--folder-back);
+    border-radius: 7%;
+    box-shadow: 0 1px 2px #49170040;
+  }
+  :is(.os-windows, .os-linux) .folder:before {
+    background: var(--folder-back);
+    top: -12%;
+    height: 20%;
+  }
+  :is(.os-windows, .os-linux) .folder:after {
+    border-radius: 7%;
+    background: var(--folder-front);
+    box-shadow:
+      0 -2px 0 -1px #fff,
+      inset 0 1px #fff6,
+      inset 0 -1px #0001;
+  }
+  .os-windows .folder:after {
+    inset: 16% 0 0;
+    border-top: 2px solid #fff9;
+  }
+  :is(.os-windows, .os-linux) :is(.pop, .toast, .weatherPanel) {
+    border-radius: calc(var(--radius) + 4px);
+  }
+  :is(.os-windows, .os-linux)
+    :is(.handle .tool, .pill, .pill button, .places button, .tree > div, .item, .pop button) {
+    border-radius: var(--radius);
+  }
+  :is(.os-windows, .os-linux) .handle {
+    background: var(--side);
+    box-shadow: inset 0 -1px var(--edge);
+  }
+  :is(.os-windows, .os-linux) .handle :is(.pill, .tool) {
+    background: transparent;
+    box-shadow: none;
+  }
+  :is(.os-windows, .os-linux) .handle .tool:not(:disabled):hover {
+    background: var(--hover);
+  }
+  :is(.os-windows, .os-linux)
+    :is(.places .chosen, .tree .current, .pill button[aria-pressed='true'], .files .item.selected) {
+    background: var(--selected);
+    color: var(--ink);
+    --secondary: var(--muted);
+  }
+  :is(.os-windows, .os-linux) .places .chosen {
+    box-shadow: inset 3px 0 var(--blue);
+  }
+  :is(.os-windows, .os-linux) :is(.outline, .places) {
+    background: var(--side);
+    border-radius: 0;
+    margin: 0;
+    border-right: 1px solid var(--edge);
+    box-shadow: none;
+  }
+  :is(.os-windows, .os-linux) .scroll {
+    border-radius: 0;
+  }
+  :is(.os-windows, .os-linux) .paper {
+    border-radius: var(--radius);
+  }
+  .os-windows .crumb {
+    order: -1;
+    margin: 7px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--edge);
+  }
+  .os-linux .crumb {
+    background: var(--side);
+    border-top: 1px solid var(--edge);
+  }
+}
+@media screen and (min-width: 691px) {
+  :is(.os-windows, .os-linux) .bar {
+    position: relative;
+    z-index: 2;
+    font-size: 13px;
+  }
+  :is(.os-windows, .os-linux) .bar button {
+    height: 85%;
+    border-radius: var(--radius);
+  }
+  :is(.os-windows, .os-linux) .widgets {
+    top: 12px;
+    left: 12px;
+  }
+  :is(.os-windows, .os-linux) .widgets > * {
+    box-shadow:
+      0 3px 14px #0002,
+      inset 0 0 0 1px #ffffff36;
+    border-radius: calc(var(--radius) + 6px);
+  }
+  :is(.os-windows, .os-linux) .calendar b {
+    color: var(--link);
+  }
+  :is(.os-windows, .os-linux) .today:before {
+    background: var(--blue);
+  }
+  :is(.os-windows, .os-linux) .window {
+    border-radius: calc(var(--radius) + 3px);
+    background: var(--paper);
+    backdrop-filter: none;
+    box-shadow:
+      0 4px 16px #0002,
+      0 0 0 1px #0002;
+  }
+  :is(.os-windows, .os-linux) .window.active {
+    box-shadow:
+      0 15px 38px #0004,
+      0 3px 10px #0002,
+      0 0 0 1px #0002;
+  }
+  :is(.os-windows, .os-linux) .window.max {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  :is(.os-windows, .os-linux) .dir .body {
+    position: relative;
+  }
+  :is(.os-windows, .os-linux) .dir .finderBody {
+    margin-left: 0;
+  }
+  :is(.os-windows, .os-linux) .places {
+    position: static;
+    flex: none;
+    width: clamp(98px, 19cqw, 184px);
+    padding: 8px 6px;
+  }
+  :is(.os-windows, .os-linux) .places button {
+    min-height: 32px;
+    gap: 8px;
+  }
+  :is(.os-windows, .os-linux) .details .item {
+    min-height: 30px;
+  }
+  :is(.os-windows, .os-linux) .grid {
+    padding-top: 14px;
+  }
+  :is(.os-windows, .os-linux) .handle .lights {
+    order: 1;
+    width: auto;
+  }
+  :is(.os-windows, .os-linux) .lights svg {
+    width: 14px;
+    height: 14px;
+  }
+  :is(.os-windows, .os-linux) .dock {
+    z-index: 3;
+    border-radius: 0;
+    box-shadow: none;
+    scrollbar-width: none;
+  }
+  :is(.os-windows, .os-linux) .dock button {
+    background: transparent;
+    box-shadow: none;
+    border-radius: var(--radius);
+  }
+  :is(.os-windows, .os-linux) .dock button:hover {
+    background: var(--hover);
+    transform: none;
+  }
+  :is(.os-windows, .os-linux) .dock .folder {
+    width: 68%;
+  }
+
+  /* Windows taskbar and caption buttons */
+  .os-windows .bar {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--panel-bottom);
+  }
+  .os-windows nav .label {
+    color: #132942;
+    text-shadow:
+      0 0 5px #fff,
+      0 0 2px #fff;
+  }
+  .os-windows.blue nav .label {
+    color: white;
+    text-shadow: inherit;
+  }
+  .os-windows .bar time {
+    font-size: 12px;
+    text-align: right;
+  }
+  .os-windows .bar .filesMenu,
+  .os-windows .bar [aria-label='搜索全部资料'] {
+    display: none;
+  }
+  .os-windows .dock {
+    width: max-content;
+    bottom: 0;
+    height: var(--panel-bottom);
+    padding: 0 4px;
+    max-width: calc(100% - 460px);
+    align-items: center;
+    gap: 4px;
+    background: none;
+    backdrop-filter: none;
+  }
+  .os-windows .dock button {
+    width: 40px;
+    color: var(--link);
+  }
+  .os-windows .dock .running {
+    background: light-dark(#fffb, #fff1);
+  }
+  .os-windows .dock .running:after {
+    width: 15px;
+    height: 3px;
+    bottom: 0;
+    border-radius: 2px;
+    background: var(--link);
+  }
+  .os-windows .dock .searchIcon {
+    order: -1;
+    width: clamp(112px, 15vw, 205px);
+    height: 32px;
+    border-radius: 20px;
+    padding-left: 11px;
+    gap: 9px;
+    justify-content: start;
+    color: var(--muted);
+    background: light-dark(#fffb, #ffffff12);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+  .os-windows .searchIcon svg {
+    width: 17px;
+  }
+  .os-windows .handle {
+    padding-right: 0;
+    height: 44px;
+  }
+  .os-windows .lights {
+    height: 100%;
+  }
+  .os-windows .lights button {
+    width: clamp(30px, 5.8cqw, 46px);
+    height: 100%;
+    border-radius: 0;
+  }
+  .os-windows .lights button:hover {
+    background: var(--hover);
+  }
+  .os-windows .lights button:last-child:hover {
+    background: #c42b1c;
+    color: white;
+  }
+  .os-windows .weather {
+    background: linear-gradient(145deg, #087dc7, #003f92);
+  }
+
+  /* GNOME-style panel and Ubuntu launcher */
+  .os-linux .bar time {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-weight: 600;
+  }
+  .os-linux .dock {
+    inset: var(--panel-top) auto 0 0;
+    transform: none;
+    width: var(--panel-left);
+    flex-direction: column;
+    padding: 8px 6px;
+    background: #1f1524df;
+    --hover: #ffffff25;
+  }
+  .os-linux .dock button {
+    width: 100%;
+  }
+  .os-linux .dock .running {
+    background: #ffffff1c;
+  }
+  .os-linux .dock .running:after {
+    width: 5px;
+    height: 5px;
+    bottom: auto;
+    left: -4px;
+    background: #ff783d;
+  }
+  .os-linux .dock .books svg {
+    fill: #3979af;
+    stroke-width: 1.5;
+  }
+  .os-linux .dock .launcher {
+    margin-top: auto;
+  }
+  .os-linux .folder:after {
+    inset: 9% 0 0;
+    box-shadow:
+      inset 0 1px #ffbd98,
+      inset 0 -1px #0002;
+  }
+  .os-linux .weather {
+    background: linear-gradient(150deg, #573455, #261d33);
+  }
+  .os-linux .handle {
+    height: 48px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .os-linux .handle strong {
+    font-size: 14px;
+  }
+  .os-linux .lights {
+    gap: 5px;
+  }
+  .os-linux .lights button {
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    background: light-dark(#0001, #fff2);
+  }
+  .os-linux .lights button:hover {
+    background: light-dark(#0002, #fff3);
+  }
+  .os-linux .lights button:last-child:hover {
+    color: white;
+    background: #cc430f;
+  }
+  @container win (max-width: 385px) {
+    :is(.os-windows, .os-linux) .pdf .handle strong {
+      display: none;
+    }
+  }
+}
+@media screen and (min-width: 691px) and (max-width: 870px) {
+  .os-linux .bar .filesMenu {
+    display: none;
+  }
+  .os-windows .dock .searchIcon {
+    width: 40px;
+  }
+  .os-windows .searchIcon span {
+    display: none;
+  }
+}
+@media screen and (max-width: 690px) {
+  main {
+    margin-left: 0;
+  }
+  :is(.os-windows, .os-linux) .window.active {
+    border-radius: 0;
+  }
+  .bar .stylePicker {
+    padding-inline: 5px;
+  }
+}
+@media screen and (max-width: 520px) {
+  .bar time {
+    display: none;
+  }
+  .bar button {
+    padding-inline: 6px;
+  }
+}
+@media screen and (max-width: 360px) {
+  .bar .stylePicker svg:first-child {
+    display: none;
+  }
+  .bar button {
+    padding-inline: 4px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .desk:is(.os-windows, .os-linux) {
+    --chrome: var(--paper);
+  }
+  .os-windows .bar {
+    background: var(--side);
+  }
+  .os-linux .dock {
+    background: #1f1524;
+  }
+}

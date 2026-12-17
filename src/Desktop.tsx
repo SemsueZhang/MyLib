@@ -1,7 +1,25 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { LibraryBig, Monitor, Search, BookOpen, FileText, Folder } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import {
+  LibraryBig,
+  Monitor,
+  Search,
+  BookOpen,
+  FileText,
+  Folder,
+  PanelsTopLeft,
+  Check,
+  ChevronDown,
+  Minus,
+  Square,
+  Copy,
+  X,
+  Grid3x3,
+} from 'lucide-react'
 import {
   clearRecords,
+  changeDesktopStyle,
+  desktopStyles,
+  DesktopStyle,
   useDesk,
   get,
   set,
@@ -32,16 +50,58 @@ import { Widgets } from './Weather'
 import './desktop.css'
 import './paper.css'
 import './mobile.css'
+import './styles.css'
+
+function StylePicker() {
+  const current = useDesk((s) => s.desktopStyle)
+  const expanded = useDesk((s) => !!s.menu?.styles)
+  return (
+    <button
+      className="stylePicker"
+      aria-label="桌面风格"
+      aria-description={desktopStyles[current].name}
+      title="切换桌面风格"
+      aria-haspopup="menu"
+      aria-expanded={expanded}
+      onClick={(e) => {
+        if (expanded) return set({ menu: undefined })
+        const origin = e.currentTarget
+        const styles = Object.keys(desktopStyles) as DesktopStyle[]
+        const actions: Menu['actions'] = styles.map((style) => [
+          desktopStyles[style].name,
+          () => changeDesktopStyle(style),
+        ])
+        set({ menu: { x: 0, y: 0, actions, origin, styles } })
+      }}
+    >
+      <PanelsTopLeft />
+      {desktopStyles[current].name}
+      <ChevronDown />
+    </button>
+  )
+}
 
 function Pop() {
   const data = useDesk((s) => s.menu),
+    current = useDesk((s) => s.desktopStyle),
     ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     if (!data || !ref.current) return
     const box = ref.current
-    box.style.left = Math.max(5, Math.min(innerWidth - box.offsetWidth - 5, data.x)) + 'px'
-    box.style.top = Math.max(5, Math.min(innerHeight - box.offsetHeight - 5, data.y)) + 'px'
-    box.querySelector('button')?.focus({ preventScroll: true })
+    let { x, y } = data
+    if (
+      data.origin &&
+      (data.styles || data.origin.closest('.os-windows .bar, .os-windows .dock'))
+    ) {
+      const rect = data.origin.getBoundingClientRect()
+      x = data.styles ? rect.right - box.offsetWidth : rect.left
+      y = rect.top > innerHeight / 2 ? rect.top - box.offsetHeight - 8 : rect.bottom + 8
+    }
+    box.style.left = Math.max(5, Math.min(innerWidth - box.offsetWidth - 5, x)) + 'px'
+    box.style.top = Math.max(5, Math.min(innerHeight - box.offsetHeight - 5, y)) + 'px'
+    const focus =
+      box.querySelector<HTMLButtonElement>('[aria-checked=true]') || box.querySelector('button')
+    focus?.focus({ preventScroll: true })
   }, [data])
   if (!data) return null
   return (
@@ -50,6 +110,12 @@ function Pop() {
       className="pop"
       role="menu"
       onKeyDown={(e) => {
+        if (data.styles && e.key === 'Escape') {
+          e.stopPropagation()
+          set({ menu: undefined })
+          data.origin?.focus()
+          return
+        }
         if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return
         e.preventDefault()
         const items = Array.from(
@@ -63,20 +129,26 @@ function Pop() {
         ]?.focus()
       }}
     >
-      {data.actions.map(([label, action, disabled], i) => (
-        <button
-          key={i}
-          role="menuitem"
-          disabled={disabled}
-          onClick={() => {
-            set({ menu: undefined })
-            data.origin?.focus()
-            action()
-          }}
-        >
-          {label}
-        </button>
-      ))}
+      {data.actions.map(([label, action, disabled], i) => {
+        const style = data.styles?.[i]
+        return (
+          <button
+            key={i}
+            role={style ? 'menuitemradio' : 'menuitem'}
+            aria-checked={style && current === style}
+            disabled={disabled}
+            onClick={() => {
+              set({ menu: undefined })
+              data.origin?.focus()
+              action()
+            }}
+          >
+            {style && <span aria-hidden="true" className={'preview os-' + style} />}
+            {label}
+            {style === current && <Check />}
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -84,9 +156,8 @@ function drag(e: React.PointerEvent, k: number, side = '') {
   if (e.button !== 0 || mobile() || (e.target as HTMLElement).closest('input,select,a')) return
   const { rect, max } = win(k)
   const header = e.currentTarget.getBoundingClientRect()
-  const r = max
-    ? { ...rect, x: e.clientX - ((e.clientX - header.left) / header.width) * rect.w, y: 0 }
-    : rect
+  const offset = e.clientX - header.left
+  const r = max ? { ...rect, x: offset - (offset / header.width) * rect.w, y: 0 } : rect
   trackDrag(
     e,
     (dx, dy) => {
@@ -118,11 +189,22 @@ function Frame({ w, active, z }: { w: Win; active: boolean; z: number }) {
     d = docAt(w.path),
     r = w.max ? { x: 0, y: 0, ...area() } : w.rect
   const canGoBack = () => mobile() && d.kind === 'dir' && (w.index > 0 || !!w.section)
+  const nativeLights = get().desktopStyle === 'macos' || mobile()
   function closeOrBack() {
     if (canGoBack()) back(w)
     else if (mobile() && get().wins.filter((a) => !a.min).length === 1 && w.path) go(d.parent)
     else closeWin(k)
   }
+  const controls: [string, () => void, React.ReactNode][] = [
+    [canGoBack() ? '后退' : '关闭', closeOrBack, nativeLights ? <span>×</span> : <X />],
+    ['最小化', () => minimize(k), nativeLights ? <span>−</span> : <Minus />],
+    [
+      w.max ? '还原' : '最大化',
+      () => maximize(k),
+      nativeLights ? <span>+</span> : w.max ? <Copy /> : <Square />,
+    ],
+  ]
+  if (!nativeLights) controls.push(controls.shift()!)
   return (
     <section
       className={'window ' + d.kind + (active ? ' active' : '') + (w.max ? ' max' : '')}
@@ -141,14 +223,9 @@ function Frame({ w, active, z }: { w: Win; active: boolean; z: number }) {
         }}
       >
         <div className="lights">
-          {[canGoBack() ? '后退' : '关闭', '最小化', w.max ? '还原' : '最大化'].map((s, i) => (
-            <button
-              key={i}
-              title={s}
-              aria-label={s}
-              onClick={() => (i === 0 ? closeOrBack() : i === 1 ? minimize(k) : maximize(k))}
-            >
-              <span>{['×', '−', '+'][i]}</span>
+          {controls.map(([label, action, icon]) => (
+            <button key={label} title={label} aria-label={label} onClick={action}>
+              {icon}
             </button>
           ))}
         </div>
@@ -183,6 +260,10 @@ export function Desktop() {
     [time, tick] = useState(new Date())
   const desktopRef = useFolderSurface<HTMLElement>('desktop')
   const current = front()
+  const style = s.desktopStyle
+  const { top, bottom, left } = desktopStyles[style]
+  const files = { macos: '访达', windows: '资源管理器', linux: '文件管理器' }[style]
+  const newWindow = '新建' + files + '窗口'
   useEffect(() => {
     document.title = current?.path ? docAt(current.path).title + ' · MyLib' : 'MyLib'
   }, [current?.path])
@@ -190,7 +271,7 @@ export function Desktop() {
     const timer = setInterval(() => tick(new Date()), 10000)
     function down(e: PointerEvent) {
       if (!(e.target as Element).closest('button,.window,.pop')) set({ selected: undefined })
-      if (!(e.target as Element).closest('.pop')) set({ menu: undefined })
+      if (!(e.target as Element).closest('.pop,.stylePicker')) set({ menu: undefined })
     }
     function key(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -220,7 +301,14 @@ export function Desktop() {
   ])
   return (
     <div
-      className={'desk ' + s.theme + (s.wall ? ' blue' : '')}
+      className={'desk os-' + style + ' ' + s.theme + (s.wall ? ' blue' : '')}
+      style={
+        {
+          '--panel-top': top + 'px',
+          '--panel-bottom': bottom + 'px',
+          '--panel-left': left + 'px',
+        } as CSSProperties
+      }
       onContextMenu={(e) => {
         if (e.target === e.currentTarget) e.preventDefault()
       }}
@@ -231,21 +319,23 @@ export function Desktop() {
             menu(e, [
               ['全部资料', () => go('')],
               ['切换外观', () => set({ theme: s.theme === 'dark' ? 'light' : 'dark' })],
-              ['新建访达窗口', newFolder],
+              [newWindow, newFolder],
               ['搜索资料', openSearch],
               ['当地天气', () => set({ weather: true })],
               ['清除阅读记录', clearRecords],
             ])
           }
         >
-          <LibraryBig />
+          {style === 'windows' ? <i className="panes" /> : <LibraryBig />}
           <b>MyLib</b>
         </button>
-        <button onClick={(e) => (mobile() ? go('') : application(e, true))}>访达</button>
+        <button className="filesMenu" onClick={(e) => (mobile() ? go('') : application(e, true))}>
+          {files}
+        </button>
         <button
           onClick={(e) =>
             menu(e, [
-              ['新建访达窗口', newFolder],
+              [newWindow, newFolder],
               ['在新窗口中打开', () => go(current?.selected || current?.path || '', true)],
               ['关闭窗口', () => current && closeWin(current.key), !current],
             ])
@@ -267,8 +357,9 @@ export function Desktop() {
         >
           显示
         </button>
-        <button onClick={(e) => menu(e, [['新建访达窗口', newFolder], ...windowActions])}>窗口</button>
+        <button onClick={(e) => menu(e, [[newWindow, newFolder], ...windowActions])}>窗口</button>
         <span className="space" />
+        <StylePicker />
         <button aria-label="搜索全部资料" onClick={openSearch}>
           <Search />
         </button>
@@ -276,8 +367,18 @@ export function Desktop() {
           <Monitor />
         </button>
         <time>
-          {time.getMonth() + 1}月{time.getDate()}日 周{'日一二三四五六'[time.getDay()]}　
-          {time.toTimeString().slice(0, 5)}
+          {style === 'windows' && !mobile() ? (
+            <>
+              {time.toTimeString().slice(0, 5)}
+              <br />
+              {time.toLocaleDateString('zh-CN')}
+            </>
+          ) : (
+            <>
+              {time.getMonth() + 1}月{time.getDate()}日 周{'日一二三四五六'[time.getDay()]}　
+              {time.toTimeString().slice(0, 5)}
+            </>
+          )}
         </time>
       </div>
       <main>
@@ -295,21 +396,27 @@ export function Desktop() {
       </main>
       <div className="dock">
         <button
-          title="访达"
-          aria-label="访达窗口"
-          className={'finderIcon ' + (s.wins.some((w) => docAt(w.path).kind === 'dir') ? 'running' : '')}
+          title={files}
+          aria-label={files + '窗口'}
+          className={
+            'finderIcon ' + (s.wins.some((w) => docAt(w.path).kind === 'dir') ? 'running' : '')
+          }
           onClick={(e) => application(e, true)}
         >
-          <svg viewBox="0 0 40 40">
-            <path fill="#effaff" d="M22 0H40V40H27Q23 31 24 21H16Q17 8 22 0" />
-            <path
-              d="M11 10v5m18-5v5M6 24Q20 35 34 24"
-              stroke="#172936"
-              fill="none"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
+          {style === 'macos' ? (
+            <svg viewBox="0 0 40 40">
+              <path fill="#effaff" d="M22 0H40V40H27Q23 31 24 21H16Q17 8 22 0" />
+              <path
+                d="M11 10v5m18-5v5M6 24Q20 35 34 24"
+                stroke="#172936"
+                fill="none"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <i className="folder" />
+          )}
         </button>
         <button
           title="阅读器"
@@ -321,6 +428,7 @@ export function Desktop() {
         </button>
         <button title="搜索" aria-label="搜索" className="searchIcon" onClick={openSearch}>
           <Search />
+          {style === 'windows' && <span>搜索</span>}
         </button>
         {s.wins
           .filter((w) => w.min)
@@ -335,6 +443,16 @@ export function Desktop() {
               {docAt(w.path).kind === 'dir' ? <Folder /> : <FileText />}
             </button>
           ))}
+        {style === 'linux' && (
+          <button
+            title="全部资料"
+            aria-label="全部资料"
+            className="launcher"
+            onClick={() => go('')}
+          >
+            <Grid3x3 />
+          </button>
+        )}
       </div>
       <Pop />
       {s.notice && (

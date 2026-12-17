@@ -1,12 +1,13 @@
 import { get as read, set as write } from 'idb-keyval'
 import { base } from './model'
-import { get, set, useDesk, notify, clamp, mobile, Win, Point, docAt } from './store'
+import { get, set, useDesk, notify, clamp, mobile, Win, Point, docAt, desktopStyles } from './store'
 const key = 'mylib-v1:' + base
 type Snapshot = ReturnType<typeof snapshot>
 function snapshot() {
-  const { wins, theme, wall, marks, recent, favorites, progress, icons } = get()
+  const { wins, desktopStyle, theme, wall, marks, recent, favorites, progress, icons } = get()
   return {
     articleSize: 14.4,
+    desktopStyle,
     theme,
     wall,
     marks,
@@ -75,6 +76,10 @@ export async function restore() {
       /* localStorage still supports session recovery */
     }
   if (s) {
+    const desktopStyle =
+      typeof s.desktopStyle === 'string' && Object.hasOwn(desktopStyles, s.desktopStyle)
+        ? s.desktopStyle
+        : 'macos'
     const docs = get().docs
     const exists = (id: string) => docs.some((d) => d.id === id)
     function restorePoint(id: string, value: Point) {
@@ -107,7 +112,7 @@ export async function restore() {
           // Older snapshots also saved false for folders whose view was never changed.
           folderViews: v.folderViews ?? ('list' in v && v.list === true ? { [d.id]: 'list' } : undefined),
           section: typeof v.section === 'string' ? v.section : undefined,
-          rect: mobile() ? v.rect : clamp(v.rect),
+          rect: mobile() ? v.rect : clamp(v.rect, desktopStyle),
           point: p,
           path: d.path,
           trail: index < 0 ? [d.path] : trail,
@@ -123,6 +128,7 @@ export async function restore() {
     set({
       icons: s.icons && typeof s.icons === 'object' ? s.icons : {},
       wins,
+      desktopStyle,
       theme: ['light', 'dark', 'system'].includes(s.theme) ? s.theme : 'system',
       wall: !!s.wall,
       recent: validIds(s.recent),
@@ -141,6 +147,7 @@ export async function restore() {
     if (
       now.icons === old.icons &&
       now.wins === old.wins &&
+      now.desktopStyle === old.desktopStyle &&
       now.theme === old.theme &&
       now.wall === old.wall &&
       now.favorites === old.favorites &&

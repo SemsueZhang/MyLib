@@ -1,3 +1,4 @@
+import { checkDesktopStyles } from './desktop-styles.mjs'
 import { blankPdf } from './blank.mjs'
 import { chromium, webkit } from 'playwright'
 import { spawn } from 'node:child_process'
@@ -11,6 +12,7 @@ try {
   for (const engine of process.env.WEBKIT ? [chromium, webkit] : [chromium]) {
     const b = await engine.launch()
     try {
+      await checkDesktopStyles(b, url)
       const page = await b.newPage({ viewport: { width: 992, height: 595 } })
       page.setDefaultTimeout(7000)
       const errors = []

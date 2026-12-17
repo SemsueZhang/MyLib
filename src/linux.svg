@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1=".05" y1="1" x2=".92" y2=".04">
+      <stop stop-color="#fe7530"/>
+      <stop offset=".28" stop-color="#d53237"/>
+      <stop offset=".62" stop-color="#872254"/>
+      <stop offset="1" stop-color="#33153e"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#ffab60" stop-opacity=".51"/>
+      <stop offset="1" stop-color="#ee4160" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1=".2" y1=".4" x2="1" y2=".6">
+      <stop stop-color="#fc5640"/>
+      <stop offset="1" stop-color="#4b1543"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <path fill="#360d43" opacity=".28" d="M0 0h1060L0 680z"/>
+  <path fill="url(#facet)" opacity=".34" d="M0 0h318l624 650z"/>
+  <path fill="#260f38" opacity=".22" d="M560 0h800L280 542z"/>
+  <path fill="url(#facet)" opacity=".28" d="M0 327 1120 0h178L0 696z"/>
+  <path fill="#290832" opacity=".28" d="m720 844 675-844h205v1000z"/>
+  <path fill="url(#ridge)" d="m0 965 702-545 898 115v465H0z"/>
+  <path fill="#3a0e48" opacity=".35" d="m390 1000 998-837 212 428v409z"/>
+  <path fill="url(#facet)" d="m1388 163 212 428-604 135z"/>
+  <path fill="#230d33" opacity=".52" d="m1600 255-530 745h530z"/>
+  <path fill="url(#facet)" d="M0 895 615 498 217 1000H0z"/>
+  <path fill="#ea4432" opacity=".39" d="m0 530 435 470H0z"/>
+  <path fill="#ffad65" opacity=".32" d="m0 742 435 258H0z"/>
+</svg>

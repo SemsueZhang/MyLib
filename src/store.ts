@@ -35,10 +35,17 @@ export type Win = {
   point: Point
   section?: string
 }
+export const desktopStyles = {
+  macos: { name: 'macOS', top: 27, bottom: 61, left: 0 },
+  windows: { name: 'Windows', top: 0, bottom: 50, left: 0 },
+  linux: { name: 'Linux', top: 32, bottom: 0, left: 60 },
+}
+export type DesktopStyle = keyof typeof desktopStyles
 export type Menu = {
   x: number
   y: number
   actions: [string, () => void, boolean?][]
+  styles?: DesktopStyle[]
   origin: HTMLElement | null
 }
 export type IconPosition = { x: number; y: number }
@@ -53,6 +60,7 @@ type State = {
   desktop: string[]
   wins: Win[]
   hidden: boolean
+  desktopStyle: DesktopStyle
   theme: string
   wall: boolean
   menu?: Menu
@@ -70,6 +78,7 @@ export const useDesk = create<State>(() => ({
   desktop: [],
   wins: [],
   hidden: false,
+  desktopStyle: 'macos',
   theme: 'system',
   wall: false,
 }))
@@ -114,11 +123,13 @@ export function menu(
   set({ menu: { x: e.clientX || box.left, y: e.clientY || box.bottom, actions, origin } })
 }
 export const mobile = () => innerWidth <= 690
-export function area() {
-  return { w: innerWidth, h: Math.max(160, innerHeight - (mobile() ? 38 : 88)) }
+export function area(style = get().desktopStyle) {
+  if (mobile()) return { w: innerWidth, h: Math.max(160, innerHeight - 42) }
+  const { top, bottom, left } = desktopStyles[style]
+  return { w: innerWidth - left, h: Math.max(160, innerHeight - top - bottom) }
 }
-export function clamp(r: Rect) {
-  const a = area(),
+export function clamp(r: Rect, style = get().desktopStyle) {
+  const a = area(style),
     w = Math.min(a.w, Math.max(325, r.w)),
     h = Math.min(a.h, Math.max(200, r.h))
   // Leave a usable strip of the title bar, even when the body extends past an edge.
@@ -128,6 +139,13 @@ export function clamp(r: Rect) {
     w,
     h,
   }
+}
+export function changeDesktopStyle(desktopStyle: DesktopStyle) {
+  if (desktopStyle === get().desktopStyle) return
+  set((s) => ({
+    desktopStyle,
+    wins: mobile() ? s.wins : s.wins.map((w) => ({ ...w, rect: clamp(w.rect, desktopStyle) })),
+  }))
 }
 function position(d: Doc, i: number) {
   const { w, h } = area(),
@@ -261,7 +279,7 @@ export async function init(data: Pick<State, 'docs' | 'desktop'>) {
   if (mobile() && !front()) go('', false, '', false)
   window.addEventListener('popstate', follow)
   window.addEventListener('resize', () => {
-    if (!mobile()) set((s) => ({ wins: s.wins.map((w) => ({ ...w, rect: clamp(w.rect) })) }))
+    set((s) => ({ wins: mobile() ? s.wins : s.wins.map((w) => ({ ...w, rect: clamp(w.rect) })) }))
   })
 }
 export function openSearch() {
