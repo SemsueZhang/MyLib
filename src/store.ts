@@ -144,20 +144,27 @@ export function changeDesktopStyle(desktopStyle: DesktopStyle) {
   if (desktopStyle === get().desktopStyle) return
   set((s) => ({
     desktopStyle,
+    weather: false,
     wins: mobile() ? s.wins : s.wins.map((w) => ({ ...w, rect: clamp(w.rect, desktopStyle) })),
   }))
+}
+export function widgetSize() {
+  const { w, h } = area('macos')
+  return Math.round(Math.max(144, Math.min(216, w * 0.16, h * 0.32)))
 }
 function position(d: Doc, i: number) {
   const { w, h } = area(),
     n = i % 5
   if (d.kind === 'dir') {
+    const belowWidgets = !n && !mobile() && get().desktopStyle === 'macos'
+    const y = belowWidgets
+      ? Math.max(h * 0.275, widgetSize() + 12)
+      : h * [0.275, 0.16, 0.05, 0.22, 0.12][n]
     return clamp({
       x: w * [0.253, 0.12, 0.224, 0.06, 0.27][n],
-      y: n
-        ? h * [0, 0.16, 0.05, 0.22, 0.12][n]
-        : Math.min(h * 0.29, Math.max(h * 0.275, Math.min(158, w * 0.11265) + 12)),
+      y,
       w: w * (n ? 0.61 : 0.6566),
-      h: h * 0.71,
+      h: Math.min(h * 0.71, h - y),
     })
   }
   return clamp({ x: w * (0.04 + 0.028 * (i % 4)), y: 8 + 10 * (i % 4), w: w * 0.835, h: h - 40 })

@@ -138,7 +138,6 @@ main {
   left: 0.55vw;
   display: flex;
   gap: 1.1vw;
-  --u: clamp(106px, 11.265vw, 158px);
 }
 .widgets > * {
   border-radius: 18.5%;

@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { CloudSun, CloudRain, Sun, Cloud, Snowflake, Navigation } from 'lucide-react'
-import { set, useDesk } from './store'
+import { set, useDesk, widgetSize } from './store'
 
 function lunar(t: Date) {
   try {
@@ -25,15 +25,16 @@ function lunar(t: Date) {
   }
 }
 type Forecast = { name: string; temp: number; hi: number; lo: number; code: number }
-export function Widgets({ time: t }: { time: Date }) {
-  const m = t.getMonth(),
-    y = t.getFullYear(),
-    start = new Date(y, m, 1).getDay(),
-    count = new Date(y, m + 1, 0).getDate()
+export function Widgets({ time: t, visible }: { time: Date; visible: boolean }) {
   const open = useDesk((s) => s.weather)
   const [city, write] = useState(''),
     [error, status] = useState(''),
     [weather, update] = useState<Forecast>()
+  if (!visible) return null
+  const m = t.getMonth(),
+    y = t.getFullYear(),
+    start = new Date(y, m, 1).getDay(),
+    count = new Date(y, m + 1, 0).getDate()
   async function load(local: boolean) {
     status('正在查询…')
     try {
@@ -93,7 +94,7 @@ export function Widgets({ time: t }: { time: Date }) {
             : [CloudRain, c >= 95 ? '雷雨' : '雨']
   return (
     <>
-      <div className="widgets">
+      <div className="widgets" style={{ '--u': widgetSize() + 'px' } as CSSProperties}>
         <div className="calendar">
           <div>
             <b>{m + 1}月</b>　{lunar(t)}

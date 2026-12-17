@@ -20,6 +20,10 @@ export async function checkDesktopStyles(browser, url) {
   try {
     await page.goto(url)
     assert.equal(await picker.textContent(), 'macOS')
+    const calendar = await page.locator('.calendar').boundingBox()
+    const weather = await button('天气').boundingBox()
+    assert(calendar.width >= 144 && calendar.width === weather.width)
+    assert(weather.y + weather.height < (await active.boundingBox()).y)
     await picker.focus()
     await page.keyboard.press('Enter')
     assert.equal(await choice('macOS').getAttribute('aria-checked'), 'true')
@@ -32,6 +36,13 @@ export async function checkDesktopStyles(browser, url) {
     const key = await active.getAttribute('data-key')
     for (const name of ['Windows', 'Linux', 'macOS']) {
       await select(name)
+      const isMac = name === 'macOS'
+      assert.equal(await page.locator('.calendar').isVisible(), isMac)
+      assert.equal(await button('天气').isVisible(), isMac)
+      assert.match(await page.locator('.bar time').textContent(), isMac ? /月\d+日/ : /^\d\d:\d\d$/)
+      await page.locator('.bar').getByRole('button', { name: 'MyLib', exact: true }).click()
+      assert.equal(await page.getByRole('menuitem', { name: '当地天气' }).isVisible(), isMac)
+      await page.keyboard.press('Escape')
       assert.equal(await active.getAttribute('data-key'), key)
       await page.locator('.desk.dark').waitFor()
       if (name === 'Windows') {

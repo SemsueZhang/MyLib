@@ -261,6 +261,8 @@ export function Desktop() {
   const desktopRef = useFolderSurface<HTMLElement>('desktop')
   const current = front()
   const style = s.desktopStyle
+  const isMac = style === 'macos'
+  const weatherActions: Menu['actions'] = isMac ? [['当地天气', () => set({ weather: true })]] : []
   const { top, bottom, left } = desktopStyles[style]
   const files = { macos: '访达', windows: '资源管理器', linux: '文件管理器' }[style]
   const newWindow = '新建' + files + '窗口'
@@ -321,7 +323,7 @@ export function Desktop() {
               ['切换外观', () => set({ theme: s.theme === 'dark' ? 'light' : 'dark' })],
               [newWindow, newFolder],
               ['搜索资料', openSearch],
-              ['当地天气', () => set({ weather: true })],
+              ...weatherActions,
               ['清除阅读记录', clearRecords],
             ])
           }
@@ -367,22 +369,16 @@ export function Desktop() {
           <Monitor />
         </button>
         <time>
-          {style === 'windows' && !mobile() ? (
-            <>
-              {time.toTimeString().slice(0, 5)}
-              <br />
-              {time.toLocaleDateString('zh-CN')}
-            </>
-          ) : (
+          {isMac && (
             <>
               {time.getMonth() + 1}月{time.getDate()}日 周{'日一二三四五六'[time.getDay()]}　
-              {time.toTimeString().slice(0, 5)}
             </>
           )}
+          {time.toTimeString().slice(0, 5)}
         </time>
       </div>
       <main>
-        <Widgets time={time} />
+        <Widgets time={time} visible={isMac} />
         <nav ref={desktopRef}>
           {s.desktop.filter(docAt).map((p) => (
             <Item key={p} d={docAt(p)} scope="desktop" />
